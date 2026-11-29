@@ -1,968 +1,842 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kusruthi Gift — Minimal Surprise Card Maker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --border: #e5e5e5;
-      --text-main: #111111;
-      --text-muted: #666666;
-      --accent: #111111;
-      --accent-hover: #333333;
-      --radius: 14px;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Kusruthi Gift — Interactive Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #fafafa;
+    --border: #e5e5e5;
+    --text: #111111;
+    --muted: #666666;
+    --accent: #000000;
+    --accent-fg: #ffffff;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
 
-    /* Layout */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 32px 20px 80px;
-    }
+  .emoji {
+    font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-style: normal;
+  }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    padding: 20px 18px 36px;
+  }
 
-    header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
+  header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
 
-    header p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    margin-bottom: 10px;
+  }
 
-    /* Section Cards */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 20px;
-    }
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 6px;
+  }
 
-    .section-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
+  .sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+  }
 
-    /* Preset Pills */
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+  .card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+  }
 
-    .pill {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 16px 0 8px;
+    display: block;
+  }
 
-    .pill:hover {
-      border-color: #999999;
-    }
+  .section-label:first-child {
+    margin-top: 0;
+  }
 
-    .pill.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-    /* Character Selector (Apple Style PNGs) */
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+  .pill {
+    padding: 8px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
 
-    .char-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
+  .pill.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
 
-    .char-card:hover {
-      border-color: #999999;
-    }
+  .mascots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
 
-    .char-card.active {
-      border: 2px solid var(--accent);
-      background: #f4f4f4;
-    }
+  .mascot-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
 
-    .char-card img.apple-emoji {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      margin-bottom: 6px;
-      pointer-events: none;
-    }
+  .mascot-btn .m-icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+  }
 
-    .char-card span {
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
+  .mascot-btn .m-name {
+    font-size: 11px;
+    font-weight: 700;
+  }
 
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 16px;
-    }
+  .mascot-btn.active {
+    border-color: var(--accent);
+    background: #f0f0f0;
+    transform: translateY(-1px);
+  }
 
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
 
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
 
-    input[type="text"],
-    textarea {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      transition: border-color 0.15s ease;
-    }
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+  }
 
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 
-    textarea {
-      resize: vertical;
-      min-height: 84px;
-    }
+  .btn {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--accent);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+  .btn:active {
+    transform: scale(0.98);
+  }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+    margin-top: 18px;
+  }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      width: 100%;
-    }
+  .btn-outline {
+    background: var(--bg);
+    color: var(--text);
+    margin-top: 10px;
+  }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
+  .share-box {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1.5px dashed #cccccc;
+  }
 
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-main);
-      border-color: var(--border);
-      width: 100%;
-    }
+  .share-box.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
 
-    .btn-outline:hover {
-      background: #f5f5f5;
-      border-color: #bbbbbb;
-    }
+  .link-preview {
+    font-size: 12px;
+    color: var(--muted);
+    word-break: break-all;
+    background: var(--bg);
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    max-height: 62px;
+    overflow: hidden;
+  }
 
-    .actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #111;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9999;
+    white-space: nowrap;
+  }
 
-    /* Link Output Box */
-    .link-box {
-      display: none;
-      margin-top: 20px;
-      background: #ffffff;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 
-    .link-box p {
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+  /* PLAY / RECEIVER VIEW */
+  #playerView {
+    display: none;
+    text-align: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 18px;
+  }
 
-    .link-row {
-      display: flex;
-      gap: 8px;
-    }
+  .stage-card {
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 32px 22px 36px;
+    background: var(--bg);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.06);
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 
-    .link-row input {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: #fafafa;
-    }
+  .mascot-stage {
+    font-size: 74px;
+    line-height: 1;
+    margin-bottom: 16px;
+    animation: float 2.4s ease-in-out infinite;
+  }
 
-    .link-row button {
-      width: auto;
-      white-space: nowrap;
-      padding: 10px 16px;
-    }
+  .quote-text {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
 
-    /* =========================================
-       RECEIVER / PREVIEW FULLSCREEN MODE
-       ========================================= */
-    #receiverView {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 1000;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      overflow-y: auto;
-    }
+  .question-text {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 26px;
+    line-height: 1.35;
+  }
 
-    .exit-preview {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: #f5f5f5;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 1100;
-    }
+  .arena {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+  }
 
-    .card-stage {
-      max-width: 460px;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-      position: relative;
-    }
+  .play-btn {
+    padding: 13px 26px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--accent);
+    transition: transform 0.15s ease;
+  }
 
-    .badge-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 18px;
-    }
+  #yesBtn {
+    background: var(--accent);
+    color: var(--accent-fg);
+    z-index: 2;
+  }
 
-    /* Cute Animated Apple Emoji Mascot */
-    .mascot-box {
-      margin: 0 auto 18px;
-      width: 120px;
-      height: 120px;
-      background: #fafafa;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+  #noBtn {
+    background: var(--bg);
+    color: var(--text);
+    position: relative;
+    z-index: 3;
+    transition: left 0.16s ease, top 0.16s ease;
+  }
 
-    .mascot-img {
-      width: 62px;
-      height: 62px;
-      object-fit: contain;
-      user-select: none;
-      pointer-events: none;
-    }
+  .tease-msg {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    min-height: 20px;
+  }
 
-    .mascot-mood {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
+  /* GIFT REVEAL */
+  #revealBox {
+    display: none;
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
 
-    .mascot-bounce {
-      animation: bounce 0.6s infinite alternate;
-    }
+  .gift-box-icon {
+    font-size: 68px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 1.2s infinite;
+  }
 
-    .mascot-shake {
-      animation: shake 0.35s ease;
-    }
+  .gift-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
 
-    @keyframes bounce {
-      from { transform: translateY(0); }
-      to { transform: translateY(-10px); }
-    }
+  .gift-message {
+    font-size: 15.5px;
+    line-height: 1.6;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    padding: 16px;
+    border-radius: 16px;
+    margin: 14px 0 18px;
+    white-space: pre-wrap;
+  }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px) rotate(-5deg); }
-      75% { transform: translateX(8px) rotate(5deg); }
-    }
+  .from-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
 
-    .question-text {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
+  .make-own {
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline-block;
+  }
 
-    .tease-text {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      min-height: 24px;
-      margin-bottom: 24px;
-      font-style: italic;
-    }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
 
-    .btn-arena {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      min-height: 54px;
-    }
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
 
-    #yesBtn {
-      background: #111111;
-      color: #ffffff;
-      border: none;
-      padding: 13px 28px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    #yesBtn:hover {
-      background: #2b2b2b;
-      transform: scale(1.04);
-    }
-
-    #noBtn {
-      background: #ffffff;
-      color: #111111;
-      border: 1px solid #cccccc;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: left 0.18s ease, top 0.18s ease;
-      z-index: 1050;
-    }
-
-    /* Gift Reveal Stage */
-    #giftReveal {
-      display: none;
-      animation: fadeIn 0.4s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .quote-box {
-      background: #fafafa;
-      border-left: 3px solid #111111;
-      padding: 16px;
-      text-align: left;
-      border-radius: 0 10px 10px 0;
-      margin: 18px 0;
-      font-size: 0.96rem;
-      color: var(--text-main);
-      white-space: pre-line;
-    }
-
-    .voucher-card {
-      border: 1px dashed #999999;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-    }
-
-    .voucher-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .voucher-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .gift-link-btn {
-      display: inline-block;
-      margin-top: 14px;
-      background: #111111;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    @media (max-width: 520px) {
-      .char-grid { grid-template-columns: repeat(2, 1fr); }
-      .row-2, .actions-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
 </head>
 <body>
 
-  <!-- ================= CREATOR MODE ================= -->
+  <!-- CREATOR VIEW -->
   <div class="container" id="creatorView">
     <header>
-      <div>
-        <h1>Kusruthi Gift</h1>
-        <p>Minimalist Interactive Surprise & Gift Card Generator</p>
-      </div>
+      <div class="badge"><span class="emoji">🎁</span> Interactive Gift Card</div>
+      <h1>Kusruthi Gift</h1>
+      <p class="sub">Create a playful surprise link to send via email</p>
     </header>
 
-    <!-- 1. Templates -->
-    <div class="section">
-      <div class="section-title">1. Choose Occasion Template</div>
-      <div class="pills" id="presetPills">
-        <button class="pill active" onclick="applyPreset('birthday', this)">Birthday</button>
-        <button class="pill" onclick="applyPreset('anniversary', this)">Anniversary</button>
-        <button class="pill" onclick="applyPreset('friendship', this)">Friendship Day</button>
-        <button class="pill" onclick="applyPreset('love', this)">Love / Special</button>
-        <button class="pill" onclick="applyPreset('congrats', this)">Congratulations</button>
-        <button class="pill" onclick="applyPreset('custom', this)">Any Special Day</button>
-      </div>
-    </div>
-
-    <!-- 2. Cute Apple Emoji Character -->
-    <div class="section">
-      <div class="section-title">2. Choose Cute Character (Apple Style)</div>
-      <div class="char-grid" id="charGrid">
-        <div class="char-card active" onclick="selectChar('puppy', this)">
-          <img class="apple-emoji" src="https://em-content.zobj.net/source/apple/391/dog-face_1f436.png" alt="Puppy">
-          <span>Cute Puppy</span>
-        </div>
-        <div class="char-card" onclick="selectChar('cat', this)">
-          <img class="apple-emoji" src="https://em-content.zobj.net/source/apple/391/cat-face_1f431.png" alt="Cat">
-          <span>Cute Cat</span>
-        </div>
-        <div class="char-card" onclick="selectChar('teddy', this)">
-          <img class="apple-emoji" src="https://em-content.zobj.net/source/apple/391/teddy-bear_1f9f8.png" alt="Teddy">
-          <span>Teddy Bear</span>
-        </div>
-        <div class="char-card" onclick="selectChar('bunny', this)">
-          <img class="apple-emoji" src="https://em-content.zobj.net/source/apple/391/rabbit-face_1f430.png" alt="Bunny">
-          <span>Little Bunny</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Text & Buttons Customization -->
-    <div class="section">
-      <div class="section-title">3. Customize Text & Buttons</div>
-      
-      <div class="form-group">
-        <label>Top Tag / Occasion Label</label>
-        <input type="text" id="tagInput" value="Happy Birthday!" />
+    <div class="card">
+      <span class="section-label">1. Choose Occasion</span>
+      <div class="pills" id="occasionPills">
+        <button type="button" class="pill active" data-preset="birthday"><span class="emoji">🎂</span> Birthday</button>
+        <button type="button" class="pill" data-preset="anniversary"><span class="emoji">💍</span> Anniversary</button>
+        <button type="button" class="pill" data-preset="sorry"><span class="emoji">🥺</span> Sorry</button>
+        <button type="button" class="pill" data-preset="love"><span class="emoji">🖤</span> Special</button>
       </div>
 
-      <div class="form-group">
-        <label>Question on First Screen</label>
-        <input type="text" id="questionInput" value="നിനക്കുള്ള സ്പെഷ്യൽ ബർത്ത്ഡേ ഗിഫ്റ്റ് തുറക്കാൻ റെഡിയാണോ?" />
+      <span class="section-label">2. Pick a Cute Mascot</span>
+      <div class="mascots" id="mascotGrid">
+        <div class="mascot-btn active" data-mascot="🐶">
+          <span class="m-icon emoji">🐶</span>
+          <span class="m-name">Puppy</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐱">
+          <span class="m-icon emoji">🐱</span>
+          <span class="m-name">Kitty</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🧸">
+          <span class="m-icon emoji">🧸</span>
+          <span class="m-name">Teddy</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐰">
+          <span class="m-icon emoji">🐰</span>
+          <span class="m-name">Bunny</span>
+        </div>
       </div>
 
-      <div class="row-2 form-group">
+      <span class="section-label">3. Sweet Quote (Top Text)</span>
+      <input type="text" id="quoteInput" placeholder="Enter a short sweet quote..." />
+
+      <span class="section-label">4. Playful Question</span>
+      <input type="text" id="questionInput" placeholder="e.g., Ready to unlock your birthday surprise?" />
+
+      <div class="row-2" style="margin-top: 12px;">
         <div>
-          <label>'Yes' Button Text</label>
-          <input type="text" id="yesTextInput" value="Yes, Open Gift!" />
+          <span class="section-label" style="margin-top:0;">Yes Button</span>
+          <input type="text" id="yesInput" value="Yes! 🎁" />
         </div>
         <div>
-          <label>'No' Button Text (Runs Away)</label>
-          <input type="text" id="noTextInput" value="No" />
+          <span class="section-label" style="margin-top:0;">Runaway Button</span>
+          <input type="text" id="noInput" value="No 😜" />
         </div>
       </div>
 
-      <div class="form-group">
-        <label>Funny Messages When 'No' Escapes (Comma separated)</label>
-        <input type="text" id="teaseInput" value="അയ്യോ കിട്ടിയില്ല!, No അമർത്താൻ പറ്റില്ലല്ലോ!, ഒന്ന് Yes അമർത്തി നോക്കൂ..., പാവം സങ്കടപ്പെടും!" />
-      </div>
-    </div>
+      <span class="section-label">5. Final Gift Reveal Message</span>
+      <textarea id="giftInput" placeholder="Write the secret surprise gift or heartfelt note shown after clicking Yes..."></textarea>
 
-    <!-- 4. Surprise Reveal & Gift Details -->
-    <div class="section">
-      <div class="section-title">4. Surprise Message & Gift Details (After 'Yes')</div>
+      <span class="section-label">6. Your Name (Optional)</span>
+      <input type="text" id="senderInput" placeholder="From..." />
 
-      <div class="form-group">
-        <label>Reveal Heading</label>
-        <input type="text" id="revealTitleInput" value="Happy Birthday to You!" />
-      </div>
+      <button type="button" class="btn btn-primary" id="generateBtn">
+        <span class="emoji">✨</span> Generate Surprise Link
+      </button>
 
-      <div class="form-group">
-        <label>Quotation / Personal Message</label>
-        <textarea id="quoteInput">ജീവിതത്തിലെ എല്ലാ സന്തോഷങ്ങളും വിജയങ്ങളും എന്നും നിനക്കൊപ്പമുണ്ടാകട്ടെ. എന്നും ഇതുപോലെ ചിരിച്ചുകൊണ്ടിരിക്കുക!</textarea>
-      </div>
+      <button type="button" class="btn btn-outline" id="previewBtn">
+        <span class="emoji">👀</span> Live Preview
+      </button>
 
-      <div class="row-2 form-group">
-        <div>
-          <label>Gift / Voucher / Note (Optional)</label>
-          <input type="text" id="giftNoteInput" placeholder="e.g. Amazon Voucher: ABCD-1234 or Dinner Treat!" />
-        </div>
-        <div>
-          <label>External Gift Link (Optional)</label>
-          <input type="text" id="giftUrlInput" placeholder="https://..." />
-        </div>
-      </div>
-    </div>
+      <div class="share-box" id="shareBox">
+        <div class="link-preview" id="linkPreviewText"></div>
+        
+        <button type="button" class="btn btn-primary" id="emailSendBtn" style="margin-top:0;">
+          <span class="emoji">✉️</span> Send via Email (Auto Copy Link)
+        </button>
 
-    <!-- Actions -->
-    <div class="actions-grid">
-      <button class="btn btn-outline" onclick="openPreview()">Preview Card</button>
-      <button class="btn btn-primary" onclick="generateLink()">Generate Share Link</button>
-    </div>
-
-    <!-- Generated Link Box -->
-    <div class="link-box" id="linkOutputBox">
-      <p>Your Surprise Link is Ready! (Hyperlink this to "Please open the link.")</p>
-      <div class="link-row">
-        <input type="text" id="generatedUrl" readonly />
-        <button class="btn btn-primary" onclick="copyShareLink(this)">Copy Link</button>
+        <button type="button" class="btn btn-outline" id="copyRawBtn">
+          <span class="emoji">🔗</span> Copy Raw Link Only
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= RECEIVER / PREVIEW MODE ================= -->
-  <div id="receiverView">
-    <button class="exit-preview" id="exitPreviewBtn" onclick="closePreview()">✕ Back to Editor</button>
+  <!-- RECEIVER / PLAYER VIEW -->
+  <div id="playerView">
+    <div class="stage-card" id="questionStage">
+      <div class="mascot-stage emoji" id="playMascot">🐶</div>
+      <p class="quote-text" id="playQuote"></p>
+      <h2 class="question-text" id="playQuestion"></h2>
 
-    <div class="card-stage">
-      <div class="badge-tag" id="viewTag">Happy Birthday!</div>
-
-      <div class="mascot-box" id="mascotBox">
-        <img class="mascot-img" id="mascotImg" src="https://em-content.zobj.net/source/apple/391/dog-face_1f436.png" alt="Mascot">
-        <div class="mascot-mood" id="mascotMood">Waiting...</div>
+      <div class="arena">
+        <button type="button" class="play-btn" id="yesBtn">Yes! 🎁</button>
+        <button type="button" class="play-btn" id="noBtn">No 😜</button>
       </div>
-
-      <!-- Question Stage -->
-      <div id="questionStage">
-        <h2 class="question-text" id="viewQuestion"></h2>
-        <div class="tease-text" id="viewTease"></div>
-
-        <div class="btn-arena">
-          <button id="yesBtn" onclick="handleYesClick()">Yes</button>
-          <button id="noBtn">No</button>
-        </div>
-      </div>
-
-      <!-- Gift Reveal Stage -->
-      <div id="giftReveal">
-        <h2 class="question-text" id="viewRevealTitle"></h2>
-        <div class="quote-box" id="viewQuote"></div>
-
-        <div class="voucher-card" id="viewGiftBox" style="display:none;">
-          <div class="voucher-label">Your Special Gift</div>
-          <div class="voucher-value" id="viewGiftNote"></div>
-        </div>
-
-        <a href="#" target="_blank" rel="noopener noreferrer" class="gift-link-btn" id="viewGiftLink" style="display:none;">Open Gift Link</a>
-      </div>
+      <div class="tease-msg" id="teaseMsg"></div>
     </div>
+
+    <div class="stage-card" id="revealBox">
+      <div class="gift-box-icon emoji">🎉</div>
+      <h2 class="gift-title">Surprise Unlocked!</h2>
+      <div class="gift-message" id="playGift"></div>
+      <div class="from-tag" id="playSender"></div>
+    </div>
+
+    <span class="make-own" id="createOwnBtn">Create your own Kusruthi Gift</span>
   </div>
 
-  <script>
-    // Authentic Apple Emoji Assets (iPhone Style)
-    const APPLE_BASE = 'https://em-content.zobj.net/source/apple/391/';
-    const CHARACTERS = {
-      puppy: {
-        idle: APPLE_BASE + 'dog-face_1f436.png',
-        sad: APPLE_BASE + 'pleading-face_1f97a.png',
-        happy: APPLE_BASE + 'smiling-face-with-heart-eyes_1f60d.png',
-        labelIdle: 'Waiting...',
-        labelSad: 'Please say Yes!',
-        labelHappy: 'Yay! Happy!'
-      },
-      cat: {
-        idle: APPLE_BASE + 'cat-face_1f431.png',
-        sad: APPLE_BASE + 'crying-cat_1f63f.png',
-        happy: APPLE_BASE + 'smiling-cat-with-heart-eyes_1f63b.png',
-        labelIdle: 'Meow?',
-        labelSad: 'Don’t say No!',
-        labelHappy: 'Purrfect!'
-      },
-      teddy: {
-        idle: APPLE_BASE + 'teddy-bear_1f9f8.png',
-        sad: APPLE_BASE + 'crying-face_1f622.png',
-        happy: APPLE_BASE + 'hugging-face_1f917.png',
-        labelIdle: 'For You!',
-        labelSad: 'Missed me!',
-        labelHappy: 'Big Hug!'
-      },
-      bunny: {
-        idle: APPLE_BASE + 'rabbit-face_1f430.png',
-        sad: APPLE_BASE + 'sad-but-relieved-face_1f625.png',
-        happy: APPLE_BASE + 'partying-face_1f973.png',
-        labelIdle: 'Hop in!',
-        labelSad: 'Too slow!',
-        labelHappy: 'Woohoo!'
-      }
-    };
+  <div class="toast" id="toast">Copied!</div>
 
-    const PRESETS = {
-      birthday: {
-        tag: 'Happy Birthday!',
-        question: 'നിനക്കുള്ള സ്പെഷ്യൽ ബർത്ത്ഡേ ഗിഫ്റ്റ് തുറക്കാൻ റെഡിയാണോ?',
-        yesText: 'Yes, Open Gift!',
-        noText: 'No',
-        tease: 'അയ്യോ കിട്ടിയില്ല!, No അമർത്താൻ പറ്റില്ലല്ലോ!, ഒന്ന് Yes അമർത്തി നോക്കൂ..., പാവം സങ്കടപ്പെടും!',
-        revealTitle: 'Happy Birthday to You!',
-        quote: 'ജീവിതത്തിലെ എല്ലാ സന്തോഷങ്ങളും വിജയങ്ങളും എന്നും നിനക്കൊപ്പമുണ്ടാകട്ടെ. എന്നും ഇതുപോലെ ചിരിച്ചുകൊണ്ടിരിക്കുക!',
-        giftNote: 'A Special Birthday Treat Awaits You!'
-      },
-      anniversary: {
-        tag: 'Happy Anniversary!',
-        question: 'നമ്മുടെ ഈ സ്പെഷ്യൽ ദിവസത്തിലെ സർപ്രൈസ് കാണാൻ തയ്യാറാണോ?',
-        yesText: 'Yes, Always!',
-        noText: 'No',
-        tease: 'No എന്നൊരു ഓപ്ഷൻ ഇല്ല!, വീണ്ടും ശ്രമിക്കൂ..., Yes അമർത്തൂ പ്ലീസ്!',
-        revealTitle: 'Happy Anniversary!',
-        quote: 'ഒരുമിച്ചുള്ള ഓരോ നിമിഷവും മനോഹരമാണ്. ഇനിയും ഒരുപാട് വർഷങ്ങൾ സ്നേഹത്തോടെയും സന്തോഷത്തോടെയും മുന്നോട്ട് പോകാൻ സാധിക്കട്ടെ.',
-        giftNote: 'Candlelight Dinner / Special Surprise Gift'
-      },
-      friendship: {
-        tag: 'Happy Friendship Day!',
-        question: 'എന്റെ ബെസ്റ്റ് ഫ്രണ്ടിനുള്ള ഗിഫ്റ്റ് തുറന്നു നോക്കുന്നോ?',
-        yesText: 'Yes, Show Me!',
-        noText: 'No',
-        tease: 'ചതിക്കല്ലേ ചങ്ങാതീ!, No പിടിക്കാൻ കിട്ടില്ല!, Yes അമർത്തി ഗിഫ്റ്റ് എടുക്കൂ!',
-        revealTitle: 'To My Best Friend!',
-        quote: 'എന്ത് പ്രതിസന്ധിയിലും കൂടെ നിൽക്കുന്ന നിന്നോളം വലിയൊരു സമ്മാനം വേറെയില്ല. എന്നും ഇതുപോലെ കൂടെയുണ്ടാകണം!',
-        giftNote: 'Unlimited Chai & Snacks Treat on Me!'
-      },
-      love: {
-        tag: 'Just For You',
-        question: 'എന്റെ മനസ്സിലുള്ള ഒരു ചെറിയ സർപ്രൈസ് കാണാൻ തയ്യാറാണോ?',
-        yesText: 'Yes, I Am!',
-        noText: 'No',
-        tease: 'അങ്ങനെ വിട്ടുകൊടുക്കില്ല!, ഒന്ന് Yes അമർത്തൂ..., നോക്കൂ എത്ര ക്യൂട്ട് ആണെന്ന്!',
-        revealTitle: 'You Are Special!',
-        quote: 'വാക്കുകളിൽ ഒതുക്കാൻ കഴിയാത്ത അത്രയും സ്നേഹത്തോടെ, നിനക്കായി ഒരു ചെറിയ സമ്മാനം.',
-        giftNote: 'A Little Token of Love'
-      },
-      congrats: {
-        tag: 'Congratulations!',
-        question: 'നിന്റെ ഈ വലിയ വിജയത്തിന് ഒരു ചെറിയ സമ്മാനം തരട്ടെ?',
-        yesText: 'Yes, Thank You!',
-        noText: 'No',
-        tease: 'ഗിഫ്റ്റ് വേണ്ടെന്ന് വെക്കല്ലേ!, No തെന്നിമാറും!, Yes അമർത്തൂ!',
-        revealTitle: 'So Proud of You!',
-        quote: 'നിന്റെ കഠിനാധ്വാനത്തിനുള്ള അംഗീകാരമാണിത്. ഇനിയും ഉയരങ്ങൾ കീഴടക്കാൻ ആശംസകൾ!',
-        giftNote: 'Celebration Treat Voucher'
-      },
-      custom: {
-        tag: 'Special Surprise',
-        question: 'നിനക്കായി ഒരു സർപ്രൈസ് കാത്തിരിപ്പുണ്ട്, തുറക്കട്ടെ?',
-        yesText: 'Yes, Open It!',
-        noText: 'No',
-        tease: 'പിടിക്കാൻ പറ്റുന്നില്ലല്ലേ?, Yes ആണ് ശരിയായ ഉത്തരം!',
-        revealTitle: 'Surprise!',
-        quote: 'നിന്റെ മുഖത്തൊരു പുഞ്ചിരി കാണാൻ വേണ്ടി മാത്രം!',
-        giftNote: ''
-      }
-    };
-
-    let selectedChar = 'puppy';
-    let currentConfig = {};
-    let teaseIndex = 0;
-
-    function selectChar(charKey, el) {
-      selectedChar = charKey;
-      document.querySelectorAll('.char-card').forEach(c => c.classList.remove('active'));
-      if (el) el.classList.add('active');
+<script>
+  const presets = {
+    birthday: {
+      mascot: "🐶",
+      quote: "Another year wiser, cooler, and even more awesome! ✨",
+      question: "Do you want to open your Birthday Gift? 🎂",
+      yes: "Yes, Open! 🎁",
+      no: "No 😜",
+      gift: "Happy Birthday! 🎉 Wishing you endless happiness, good health, and a surprise treat waiting for you today! 🍰🎈"
+    },
+    anniversary: {
+      mascot: "🧸",
+      quote: "Every moment with you feels like my favorite memory. 🖤",
+      question: "Ready for our Anniversary Surprise? 💍",
+      yes: "Yes, Always! ❤️",
+      no: "Not yet 🙈",
+      gift: "Happy Anniversary! 🥂 Thank you for making life so special. Here is to many more years together! ✨"
+    },
+    sorry: {
+      mascot: "🥺",
+      quote: "I messed up, and my day feels incomplete without your smile...",
+      question: "Will you forgive me? 🥺",
+      yes: "Yes, Forgiven 🤍",
+      no: "Still angry 😤",
+      gift: "Thank you for forgiving me! 🤗 Promise to make it up to you with your favorite treat soon! 🍫"
+    },
+    love: {
+      mascot: "🐰",
+      quote: "Just a little reminder of how special you are to me. ✨",
+      question: "Tap Yes to claim your surprise! 💌",
+      yes: "Claim Gift 🎁",
+      no: "Nope 🏃‍♂️",
+      gift: "You just unlocked a special dinner/coffee treat on me! Tell me when you're free! ☕✨"
     }
+  };
 
-    function applyPreset(key, el) {
-      const p = PRESETS[key];
-      if (!p) return;
-      document.querySelectorAll('.pill').forEach(btn => btn.classList.remove('active'));
-      if (el) el.classList.add('active');
+  const teases = [
+    "Nice try! Too slow 😜",
+    "Oops, missed it! 🏃‍♂️",
+    "That button is shy! 🙈",
+    "Wrong button, try the black one! 🖤",
+    "Catch me if you can! ⚡",
+    "Haha, almost had it! 😂"
+  ];
 
-      document.getElementById('tagInput').value = p.tag;
-      document.getElementById('questionInput').value = p.question;
-      document.getElementById('yesTextInput').value = p.yesText;
-      document.getElementById('noTextInput').value = p.noText;
-      document.getElementById('teaseInput').value = p.tease;
-      document.getElementById('revealTitleInput').value = p.revealTitle;
-      document.getElementById('quoteInput').value = p.quote;
-      document.getElementById('giftNoteInput').value = p.giftNote;
-    }
+  let selectedMascot = "🐶";
+  let generatedFullUrl = "";
 
-    function getFormConfig() {
-      return {
-        c: selectedChar,
-        t: document.getElementById('tagInput').value.trim() || 'Special Surprise',
-        q: document.getElementById('questionInput').value.trim() || 'Ready for your surprise?',
-        y: document.getElementById('yesTextInput').value.trim() || 'Yes',
-        n: document.getElementById('noTextInput').value.trim() || 'No',
-        ts: document.getElementById('teaseInput').value.trim(),
-        rt: document.getElementById('revealTitleInput').value.trim() || 'Surprise!',
-        qt: document.getElementById('quoteInput').value.trim(),
-        gn: document.getElementById('giftNoteInput').value.trim(),
-        gl: document.getElementById('giftUrlInput').value.trim()
-      };
-    }
+  const quoteInput = document.getElementById("quoteInput");
+  const questionInput = document.getElementById("questionInput");
+  const yesInput = document.getElementById("yesInput");
+  const noInput = document.getElementById("noInput");
+  const giftInput = document.getElementById("giftInput");
+  const senderInput = document.getElementById("senderInput");
 
-    function encodeData(obj) {
-      const json = JSON.stringify(obj);
-      return btoa(unescape(encodeURIComponent(json)));
-    }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
 
-    function decodeData(str) {
-      try {
-        const json = decodeURIComponent(escape(atob(str)));
-        return JSON.parse(json);
-      } catch (e) {
-        return null;
-      }
-    }
+  function applyPreset(key) {
+    const p = presets[key];
+    if (!p) return;
+    quoteInput.value = p.quote;
+    questionInput.value = p.question;
+    yesInput.value = p.yes;
+    noInput.value = p.no;
+    giftInput.value = p.gift;
+    selectMascot(p.mascot);
+  }
 
-    function generateLink() {
-      const cfg = getFormConfig();
-      const encoded = encodeData(cfg);
-      const baseUrl = window.location.href.split('#')[0];
-      const fullUrl = `${baseUrl}#s=${encoded}`;
-
-      document.getElementById('generatedUrl').value = fullUrl;
-      document.getElementById('linkOutputBox').style.display = 'block';
-    }
-
-    function copyShareLink(btn) {
-      const input = document.getElementById('generatedUrl');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(input.value);
-      const orig = btn.innerText;
-      btn.innerText = 'Copied!';
-      setTimeout(() => btn.innerText = orig, 2000);
-    }
-
-    function launchCard(cfg, isPreview) {
-      currentConfig = cfg;
-      teaseIndex = 0;
-
-      const charData = CHARACTERS[cfg.c] || CHARACTERS.puppy;
-      const mascotBox = document.getElementById('mascotBox');
-      mascotBox.classList.remove('mascot-bounce', 'mascot-shake');
-
-      document.getElementById('mascotImg').src = charData.idle;
-      document.getElementById('mascotMood').innerText = charData.labelIdle;
-      document.getElementById('viewTag').innerText = cfg.t;
-      document.getElementById('viewQuestion').innerText = cfg.q;
-      document.getElementById('viewTease').innerText = '';
-      document.getElementById('yesBtn').innerText = cfg.y;
-
-      const noBtn = document.getElementById('noBtn');
-      noBtn.innerText = cfg.n;
-      noBtn.style.position = 'static';
-      noBtn.style.left = '';
-      noBtn.style.top = '';
-
-      document.getElementById('questionStage').style.display = 'block';
-      document.getElementById('giftReveal').style.display = 'none';
-      document.getElementById('exitPreviewBtn').style.display = isPreview ? 'block' : 'none';
-      document.getElementById('receiverView').style.display = 'flex';
-    }
-
-    function openPreview() {
-      launchCard(getFormConfig(), true);
-    }
-
-    function closePreview() {
-      document.getElementById('receiverView').style.display = 'none';
-    }
-
-    // Runaway 'No' Button Logic
-    const noBtn = document.getElementById('noBtn');
-    function dodgeNoButton(e) {
-      if (e) e.preventDefault();
-      const charData = CHARACTERS[currentConfig.c] || CHARACTERS.puppy;
-      const mascotBox = document.getElementById('mascotBox');
-
-      document.getElementById('mascotImg').src = charData.sad;
-      document.getElementById('mascotMood').innerText = charData.labelSad;
-
-      mascotBox.classList.remove('mascot-shake');
-      void mascotBox.offsetWidth;
-      mascotBox.classList.add('mascot-shake');
-
-      if (currentConfig.ts) {
-        const list = currentConfig.ts.split(',').map(s => s.trim()).filter(Boolean);
-        if (list.length > 0) {
-          document.getElementById('viewTease').innerText = list[teaseIndex % list.length];
-          teaseIndex++;
-        }
-      }
-
-      const btnRect = noBtn.getBoundingClientRect();
-      const padding = 20;
-      const maxX = window.innerWidth - btnRect.width - padding;
-      const maxY = window.innerHeight - btnRect.height - padding;
-
-      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
-
-      noBtn.style.position = 'fixed';
-      noBtn.style.left = randomX + 'px';
-      noBtn.style.top = randomY + 'px';
-    }
-
-    noBtn.addEventListener('mouseover', dodgeNoButton);
-    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
-    noBtn.addEventListener('click', dodgeNoButton);
-
-    function handleYesClick() {
-      const charData = CHARACTERS[currentConfig.c] || CHARACTERS.puppy;
-      const mascotBox = document.getElementById('mascotBox');
-
-      document.getElementById('mascotImg').src = charData.happy;
-      document.getElementById('mascotMood').innerText = charData.labelHappy;
-      mascotBox.classList.remove('mascot-shake');
-      mascotBox.classList.add('mascot-bounce');
-
-      document.getElementById('questionStage').style.display = 'none';
-      document.getElementById('giftReveal').style.display = 'block';
-
-      document.getElementById('viewRevealTitle').innerText = currentConfig.rt;
-      document.getElementById('viewQuote').innerText = currentConfig.qt;
-
-      const giftBox = document.getElementById('viewGiftBox');
-      if (currentConfig.gn) {
-        giftBox.style.display = 'block';
-        document.getElementById('viewGiftNote').innerText = currentConfig.gn;
-      } else {
-        giftBox.style.display = 'none';
-      }
-
-      const giftLink = document.getElementById('viewGiftLink');
-      if (currentConfig.gl) {
-        giftLink.style.display = 'inline-block';
-        giftLink.href = currentConfig.gl.startsWith('http') ? currentConfig.gl : 'https://' + currentConfig.gl;
-      } else {
-        giftLink.style.display = 'none';
-      }
-
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 75,
-          spread: 65,
-          origin: { y: 0.6 },
-          colors: ['#111111', '#666666', '#d4af37', '#e5e5e5']
-        });
-      }
-    }
-
-    // Check URL Hash on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#s=')) {
-        const encoded = hash.slice(3);
-        const decoded = decodeData(encoded);
-        if (decoded) {
-          document.getElementById('creatorView').style.display = 'none';
-          launchCard(decoded, false);
-        }
-      }
+  function selectMascot(emoji) {
+    selectedMascot = emoji;
+    document.querySelectorAll(".mascot-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mascot === emoji);
     });
-  </script>
+  }
+
+  document.querySelectorAll("#occasionPills .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll("#occasionPills .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      applyPreset(pill.dataset.preset);
+    });
+  });
+
+  document.querySelectorAll(".mascot-btn").forEach(btn => {
+    btn.addEventListener("click", () => selectMascot(btn.dataset.mascot));
+  });
+
+  function encodePayload(obj) {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodePayload(str) {
+    try {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getFormData() {
+    return {
+      m: selectedMascot,
+      q: quoteInput.value.trim(),
+      t: questionInput.value.trim() || "Open your surprise gift?",
+      y: yesInput.value.trim() || "Yes! 🎁",
+      n: noInput.value.trim() || "No 😜",
+      g: giftInput.value.trim() || "A special surprise awaits you! 🎉",
+      s: senderInput.value.trim()
+    };
+  }
+
+  function buildUrl() {
+    const data = getFormData();
+    const encoded = encodePayload(data);
+    const baseUrl = window.location.href.split("#")[0];
+    return `${baseUrl}#g=${encoded}`;
+  }
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    generatedFullUrl = buildUrl();
+    document.getElementById("linkPreviewText").textContent = generatedFullUrl;
+    document.getElementById("shareBox").classList.add("show");
+    showToast("Surprise Link Ready! ✨");
+  });
+
+  document.getElementById("previewBtn").addEventListener("click", () => {
+    const data = getFormData();
+    launchPlayer(data, true);
+  });
+
+  // Rich Hyperlink Copy ("Please open the link.") + Open Email App
+  document.getElementById("emailSendBtn").addEventListener("click", async () => {
+    if (!generatedFullUrl) generatedFullUrl = buildUrl();
+    const htmlContent = `<a href="${generatedFullUrl}">Please open the link.</a>`;
+    const plainContent = `Please open the link: ${generatedFullUrl}`;
+
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        const htmlBlob = new Blob([htmlContent], { type: "text/html" });
+        const textBlob = new Blob([plainContent], { type: "text/plain" });
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": htmlBlob,
+            "text/plain": textBlob
+          })
+        ]);
+      } else {
+        await navigator.clipboard.writeText(plainContent);
+      }
+      showToast('Copied "Please open the link." — Just Paste in Gmail!');
+    } catch (err) {
+      // Fallback copy method
+      const temp = document.createElement("div");
+      temp.innerHTML = htmlContent;
+      temp.style.position = "fixed";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      const range = document.createRange();
+      range.selectNodeContents(temp);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast('Copied "Please open the link." — Paste in Gmail!');
+    }
+
+    setTimeout(() => {
+      const subject = encodeURIComponent("A Little Surprise For You 🎁");
+      window.location.href = `mailto:?subject=${subject}`;
+    }, 650);
+  });
+
+  document.getElementById("copyRawBtn").addEventListener("click", async () => {
+    if (!generatedFullUrl) generatedFullUrl = buildUrl();
+    try {
+      await navigator.clipboard.writeText(generatedFullUrl);
+      showToast("Full Link Copied! 🔗");
+    } catch (e) {
+      showToast("Copy failed, please select text manually.");
+    }
+  });
+
+  // PLAYER LOGIC
+  let teaseIdx = 0;
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  function dodgeNoButton() {
+    const padding = 24;
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = window.innerWidth - btnRect.width - padding;
+    const maxY = window.innerHeight - btnRect.height - padding;
+
+    const randX = Math.max(padding, Math.floor(Math.random() * maxX));
+    const randY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randX + "px";
+    noBtn.style.top = randY + "px";
+
+    document.getElementById("teaseMsg").textContent = teases[teaseIdx % teases.length];
+    teaseIdx++;
+  }
+
+  noBtn.addEventListener("mouseenter", dodgeNoButton);
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    dodgeNoButton();
+  }, { passive: false });
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    dodgeNoButton();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    noBtn.style.display = "none";
+    document.getElementById("questionStage").style.display = "none";
+    document.getElementById("revealBox").style.display = "block";
+    fireConfetti();
+  });
+
+  function launchPlayer(data, isPreview = false) {
+    document.getElementById("creatorView").style.display = "none";
+    document.getElementById("playerView").style.display = "block";
+    document.getElementById("questionStage").style.display = "flex";
+    document.getElementById("revealBox").style.display = "none";
+
+    noBtn.style.position = "relative";
+    noBtn.style.left = "auto";
+    noBtn.style.top = "auto";
+    noBtn.style.display = "inline-block";
+    document.getElementById("teaseMsg").textContent = "";
+
+    document.getElementById("playMascot").textContent = data.m || "🐶";
+    document.getElementById("playQuote").textContent = data.q || "";
+    document.getElementById("playQuote").style.display = data.q ? "block" : "none";
+    document.getElementById("playQuestion").textContent = data.t;
+    yesBtn.textContent = data.y;
+    noBtn.textContent = data.n;
+    document.getElementById("playGift").textContent = data.g;
+    document.getElementById("playSender").textContent = data.s ? `— With love, ${data.s}` : "";
+
+    const ownBtn = document.getElementById("createOwnBtn");
+    ownBtn.textContent = isPreview ? "← Back to Editor" : "Create your own Kusruthi Gift";
+    ownBtn.onclick = () => {
+      if (isPreview) {
+        document.getElementById("playerView").style.display = "none";
+        document.getElementById("creatorView").style.display = "block";
+        noBtn.style.position = "relative";
+      } else {
+        window.location.href = window.location.href.split("#")[0];
+      }
+    };
+  }
+
+  function fireConfetti() {
+    const emojis = ["🎉", "✨", "🖤", "🤍", "🎁", "🎈"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("div");
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.position = "fixed";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.top = "-30px";
+      el.style.fontSize = (18 + Math.random() * 14) + "px";
+      el.style.zIndex = "9999";
+      el.style.pointerEvents = "none";
+      el.style.transition = `transform ${1.5 + Math.random() * 1.5}s linear, opacity 2.5s ease`;
+      document.body.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.style.transform = `translateY(${window.innerHeight + 60}px) rotate(${Math.random() * 360}deg)`;
+        el.style.opacity = "0";
+      });
+
+      setTimeout(() => el.remove(), 3000);
+    }
+  }
+
+  // INIT
+  applyPreset("birthday");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith("#g=")) {
+      const payload = decodePayload(hash.slice(3));
+      if (payload) {
+        launchPlayer(payload, false);
+      }
+    }
+  });
+</script>
 </body>
 </html>
