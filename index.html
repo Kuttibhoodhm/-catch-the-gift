@@ -676,11 +676,11 @@
     launchPlayer(data, true);
   });
 
-  // Rich Hyperlink Copy ("Please open the link.") + Open Email App
+  // Rich Hyperlink Copy ("Open your surprise 🎁") + Open Email App
   document.getElementById("emailSendBtn").addEventListener("click", async () => {
     if (!generatedFullUrl) generatedFullUrl = buildUrl();
-    const htmlContent = `<a href="${generatedFullUrl}">Please open the link.</a>`;
-    const plainContent = `Please open the link: ${generatedFullUrl}`;
+    const htmlContent = `<a href="${generatedFullUrl}">Open your surprise 🎁</a>`;
+    const plainContent = `Open your surprise 🎁: ${generatedFullUrl}`;
 
     try {
       if (navigator.clipboard && window.ClipboardItem) {
@@ -695,9 +695,8 @@
       } else {
         await navigator.clipboard.writeText(plainContent);
       }
-      showToast('Copied "Please open the link." — Just Paste in Gmail!');
+      showToast('Copied "Open your surprise 🎁" — Just Paste in Gmail!');
     } catch (err) {
-      // Fallback copy method
       const temp = document.createElement("div");
       temp.innerHTML = htmlContent;
       temp.style.position = "fixed";
@@ -710,7 +709,7 @@
       sel.addRange(range);
       document.execCommand("copy");
       document.body.removeChild(temp);
-      showToast('Copied "Please open the link." — Paste in Gmail!');
+      showToast('Copied "Open your surprise 🎁" — Paste in Gmail!');
     }
 
     setTimeout(() => {
