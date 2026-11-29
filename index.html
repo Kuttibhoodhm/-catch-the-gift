@@ -42,6 +42,15 @@
     font-style: normal;
   }
 
+  .apple-emoji-img {
+    display: inline-block;
+    object-fit: contain;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+  }
+
   .container {
     width: 100%;
     max-width: 460px;
@@ -101,6 +110,42 @@
     margin-top: 0;
   }
 
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 8px;
+  }
+
+  .label-row .section-label {
+    margin: 0;
+  }
+
+  .mini-action-btn {
+    padding: 5px 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+
+  .mini-action-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
+
+  .mini-action-btn:active {
+    transform: scale(0.95);
+  }
+
   .pills {
     display: flex;
     flex-wrap: wrap;
@@ -139,12 +184,22 @@
     text-align: center;
     cursor: pointer;
     transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
-  .mascot-btn .m-icon {
-    font-size: 26px;
-    display: block;
-    margin-bottom: 4px;
+  .mascot-btn img {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 5px;
+  }
+
+  .mascot-btn .custom-char {
+    font-size: 30px;
+    line-height: 34px;
+    margin-bottom: 5px;
   }
 
   .mascot-btn .m-name {
@@ -156,6 +211,78 @@
     border-color: var(--accent);
     background: #f0f0f0;
     transform: translateY(-1px);
+  }
+
+  .mascot-btn.add-btn {
+    border-style: dashed;
+    border-color: #bbbbbb;
+    background: var(--bg);
+  }
+
+  .mascot-btn.add-btn:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .add-emoji-drawer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .add-emoji-drawer.open {
+    display: block;
+  }
+
+  .sad-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .sad-chip {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sad-chip:hover {
+    border-color: var(--accent);
+  }
+
+  .custom-add-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .custom-add-row input {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .custom-add-row button {
+    padding: 0 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   input, textarea {
@@ -293,13 +420,26 @@
   }
 
   .mascot-stage {
-    font-size: 76px;
-    line-height: 1;
+    width: 96px;
+    height: 96px;
     margin-bottom: 16px;
     cursor: pointer;
     user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     animation: float 2.4s ease-in-out infinite;
     transition: transform 0.15s ease;
+  }
+
+  .mascot-stage img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .mascot-stage .fallback-emoji {
+    font-size: 78px;
+    line-height: 1;
   }
 
   .mascot-stage.boop {
@@ -370,10 +510,18 @@
   }
 
   .gift-box-icon {
-    font-size: 68px;
+    width: 82px;
+    height: 82px;
     margin-bottom: 10px;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     animation: bounce 1.2s infinite;
+  }
+
+  .gift-box-icon img {
+    width: 80px;
+    height: 80px;
   }
 
   .gift-title {
@@ -590,27 +738,71 @@
         <button type="button" class="pill" data-preset="love"><span class="emoji">🖤</span> Special</button>
       </div>
 
-      <span class="section-label">2. Pick a Mascot</span>
+      <div class="label-row">
+        <span class="section-label">2. Pick a Mascot (iPhone 3D)</span>
+        <button type="button" class="mini-action-btn" id="toggleAddEmojiBtn">
+          <span>+ Add Sad / Emotional</span>
+        </button>
+      </div>
+
       <div class="mascots" id="mascotGrid">
+        <!-- 8 Core Mascots -->
         <div class="mascot-btn active" data-mascot="🐒">
-          <span class="m-icon emoji">🐒</span>
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/monkey_1f412.png" alt="Monkey">
           <span class="m-name">Monkey</span>
         </div>
         <div class="mascot-btn" data-mascot="🐼">
-          <span class="m-icon emoji">🐼</span>
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/panda_1f43c.png" alt="Panda">
           <span class="m-name">Panda</span>
         </div>
         <div class="mascot-btn" data-mascot="🦊">
-          <span class="m-icon emoji">🦊</span>
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/fox_1f98a.png" alt="Fox">
           <span class="m-name">Fox</span>
         </div>
         <div class="mascot-btn" data-mascot="👻">
-          <span class="m-icon emoji">👻</span>
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/ghost_1f47b.png" alt="Ghost">
           <span class="m-name">Ghost</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐱">
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/cat-face_1f431.png" alt="Kitten">
+          <span class="m-name">Kitten</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐶">
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/dog-face_1f436.png" alt="Dog">
+          <span class="m-name">Dog</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐭">
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/mouse-face_1f42d.png" alt="Rat">
+          <span class="m-name">Rat</span>
+        </div>
+        <div class="mascot-btn" data-mascot="🐧">
+          <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/penguin_1f427.png" alt="Penguin">
+          <span class="m-name">Penguin</span>
         </div>
       </div>
 
-      <span class="section-label">3. Sweet Quote (Top Text)</span>
+      <!-- Sad / Emotional & Custom Emoji Add Drawer -->
+      <div class="add-emoji-drawer" id="addEmojiDrawer">
+        <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:7px;">Tap to add Sad / Emotional iPhone 3D Emoji:</div>
+        <div class="sad-presets">
+          <button type="button" class="sad-chip" data-add-emoji="🥺" data-add-name="Pleading"><span class="emoji">🥺</span> Pleading</button>
+          <button type="button" class="sad-chip" data-add-emoji="😢" data-add-name="Sad"><span class="emoji">😢</span> Sad</button>
+          <button type="button" class="sad-chip" data-add-emoji="😭" data-add-name="Crying"><span class="emoji">😭</span> Crying</button>
+          <button type="button" class="sad-chip" data-add-emoji="💔" data-add-name="Heartbreak"><span class="emoji">💔</span> Heartbreak</button>
+          <button type="button" class="sad-chip" data-add-emoji="🥹" data-add-name="Emotional"><span class="emoji">🥹</span> Emotional</button>
+        </div>
+        <div class="custom-add-row">
+          <input type="text" id="customEmojiInput" maxlength="4" placeholder="Or paste any emoji..." />
+          <button type="button" id="customAddConfirmBtn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="label-row">
+        <span class="section-label">3. Sweet Quote (Top Text)</span>
+        <button type="button" class="mini-action-btn" id="randomQuoteBtn" title="Pick a random quote">
+          <span class="emoji">🎲</span> Random
+        </button>
+      </div>
       <input type="text" id="quoteInput" placeholder="Enter a short sweet quote..." />
 
       <span class="section-label">4. Playful Question</span>
@@ -662,7 +854,10 @@
   <!-- RECEIVER / PLAYER VIEW -->
   <div id="playerView">
     <div class="stage-card" id="questionStage">
-      <div class="mascot-stage emoji" id="playMascot" title="Tap me!">🐒</div>
+      <div class="mascot-stage" id="playMascot" title="Tap me!">
+        <img class="apple-emoji-img" id="playMascotImg" src="https://em-content.zobj.net/source/apple/391/monkey_1f412.png" alt="Mascot">
+        <span class="fallback-emoji emoji" id="playMascotFallback" style="display:none;">🐒</span>
+      </div>
       <p class="quote-text" id="playQuote"></p>
       <h2 class="question-text" id="playQuestion"></h2>
 
@@ -674,7 +869,9 @@
     </div>
 
     <div class="stage-card" id="revealBox">
-      <div class="gift-box-icon emoji">🎉</div>
+      <div class="gift-box-icon">
+        <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/party-popper_1f389.png" alt="Celebration">
+      </div>
       <h2 class="gift-title">Surprise Unlocked!</h2>
       <div class="gift-message" id="playGift"></div>
       <div class="from-tag" id="playSender"></div>
@@ -709,7 +906,28 @@
   <div class="toast" id="toast">Copied!</div>
 
 <script>
-  // --- CUTE SOUND ENGINE (Web Audio API - No external audio files needed) ---
+  // --- APPLE HD 3D EMOJI MAPPING ---
+  const appleEmojiMap = {
+    "🐒": "https://em-content.zobj.net/source/apple/391/monkey_1f412.png",
+    "🐼": "https://em-content.zobj.net/source/apple/391/panda_1f43c.png",
+    "🦊": "https://em-content.zobj.net/source/apple/391/fox_1f98a.png",
+    "👻": "https://em-content.zobj.net/source/apple/391/ghost_1f47b.png",
+    "🐱": "https://em-content.zobj.net/source/apple/391/cat-face_1f431.png",
+    "🐶": "https://em-content.zobj.net/source/apple/391/dog-face_1f436.png",
+    "🐭": "https://em-content.zobj.net/source/apple/391/mouse-face_1f42d.png",
+    "🐧": "https://em-content.zobj.net/source/apple/391/penguin_1f427.png",
+    "🥺": "https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png",
+    "😢": "https://em-content.zobj.net/source/apple/391/crying-face_1f622.png",
+    "😭": "https://em-content.zobj.net/source/apple/391/loudly-crying-face_1f62d.png",
+    "💔": "https://em-content.zobj.net/source/apple/391/broken-heart_1f494.png",
+    "🥹": "https://em-content.zobj.net/source/apple/391/face-holding-back-tears_1f979.png"
+  };
+
+  function getAppleEmojiUrl(emojiChar) {
+    return appleEmojiMap[emojiChar] || null;
+  }
+
+  // --- CUTE SOUND ENGINE (Only for No dodge & Mascot tap) ---
   let audioCtx = null;
 
   function initAudio() {
@@ -722,7 +940,6 @@
     }
   }
 
-  // Playful "Boing / Dodge" sound when No button runs away
   function playDodgeSound() {
     try {
       initAudio();
@@ -745,7 +962,6 @@
     } catch (e) {}
   }
 
-  // Cute "Bloop" squeak when tapping the mascot emoji
   function playMascotBoopSound() {
     try {
       initAudio();
@@ -767,41 +983,14 @@
     } catch (e) {}
   }
 
-  // Magical celebratory chime melody when clicking Yes
-  function playSuccessChime() {
-    try {
-      initAudio();
-      if (!audioCtx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
-      notes.forEach((freq, idx) => {
-        const now = audioCtx.currentTime + idx * 0.085;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.46);
-      });
-    } catch (e) {}
-  }
-
   function triggerHaptic(pattern) {
     if (navigator.vibrate) {
       try { navigator.vibrate(pattern); } catch (e) {}
     }
   }
 
-  // --- CREDITS MODAL CONTROLS ---
+  // --- CREDITS MODAL CONTROLS (Silent — No Sound) ---
   function openCreditsModal() {
-    playMascotBoopSound();
-    triggerHaptic(20);
     document.getElementById("creditsModal").classList.add("open");
   }
 
@@ -815,11 +1004,17 @@
     }
   }
 
-  // --- APP PRESETS & STATE ---
+  // --- APP PRESETS, RANDOM QUOTES & STATE ---
   const presets = {
     birthday: {
       mascot: "🐒",
-      quote: "Another year wiser, cooler, and even more awesome! ✨",
+      quotes: [
+        "Another year wiser, cooler, and even more awesome! ✨",
+        "Count your life by smiles, not tears. Count your age by friends, not years! 🎂",
+        "Today is all about celebrating the amazing person you are! 🎈",
+        "Warning: Birthday vibes ahead! Prepare for an awesome year! 🎉",
+        "May your day be as bright and wonderful as your smile! ✨"
+      ],
       question: "Do you want to open your Birthday Gift? 🎂",
       yes: "Yes, Open! 🎁",
       no: "No 😜",
@@ -827,7 +1022,13 @@
     },
     anniversary: {
       mascot: "🐼",
-      quote: "Every moment with you feels like my favorite memory. 🖤",
+      quotes: [
+        "Every moment with you feels like my favorite memory. 🖤",
+        "You are my today and all of my tomorrows. ✨",
+        "Life is simply better with you by my side. 🤍",
+        "Still falling for you every single day! 💫",
+        "Here's to love, laughter, and our forever story. 🥂"
+      ],
       question: "Ready for our Anniversary Surprise? 💍",
       yes: "Yes, Always! ❤️",
       no: "Not yet 🙈",
@@ -835,7 +1036,13 @@
     },
     sorry: {
       mascot: "🦊",
-      quote: "I messed up, and my day feels incomplete without your smile...",
+      quotes: [
+        "I messed up, and my day feels incomplete without your smile...",
+        "Even the best of us make silly mistakes—can we hit reset? 🥺",
+        "Life is too short for us to stay mad at each other. 🤍",
+        "Sending a virtual hug and a big apology your way! 🤗",
+        "I promise to be better—starting right now! ✨"
+      ],
       question: "Will you forgive me? 🥺",
       yes: "Yes, Forgiven 🤍",
       no: "Still angry 😤",
@@ -843,7 +1050,13 @@
     },
     love: {
       mascot: "👻",
-      quote: "Just a little reminder of how special you are to me. ✨",
+      quotes: [
+        "Just a little reminder of how special you are to me. ✨",
+        "Someone out there is thinking of you right now! 💌",
+        "You deserve something awesome today—no reason needed! 🌟",
+        "A tiny surprise to brighten up your day! 🎁",
+        "Because people like you make the world a better place. 🖤"
+      ],
       question: "Tap Yes to claim your surprise! 💌",
       yes: "Claim Gift 🎁",
       no: "Nope 🏃‍♂️",
@@ -860,6 +1073,7 @@
     "Haha, almost had it! 😂"
   ];
 
+  let currentOccasion = "birthday";
   let selectedMascot = "🐒";
   let generatedFullUrl = "";
 
@@ -869,6 +1083,7 @@
   const noInput = document.getElementById("noInput");
   const giftInput = document.getElementById("giftInput");
   const senderInput = document.getElementById("senderInput");
+  const mascotGrid = document.getElementById("mascotGrid");
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -877,10 +1092,20 @@
     setTimeout(() => t.classList.remove("show"), 2600);
   }
 
+  function pickRandomQuote(occasionKey) {
+    const p = presets[occasionKey] || presets.birthday;
+    const list = p.quotes;
+    const current = quoteInput.value.trim();
+    const candidates = list.filter(q => q !== current);
+    const pool = candidates.length > 0 ? candidates : list;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   function applyPreset(key) {
     const p = presets[key];
     if (!p) return;
-    quoteInput.value = p.quote;
+    currentOccasion = key;
+    quoteInput.value = p.quotes[0];
     questionInput.value = p.question;
     yesInput.value = p.yes;
     noInput.value = p.no;
@@ -895,18 +1120,72 @@
     });
   }
 
+  function bindMascotClick(btn) {
+    btn.addEventListener("click", () => {
+      selectMascot(btn.dataset.mascot);
+      playMascotBoopSound();
+    });
+  }
+
+  document.querySelectorAll(".mascot-btn").forEach(bindMascotClick);
+
+  // Add Sad / Emotional / Custom Mascot Logic
+  const addEmojiDrawer = document.getElementById("addEmojiDrawer");
+  document.getElementById("toggleAddEmojiBtn").addEventListener("click", () => {
+    addEmojiDrawer.classList.toggle("open");
+  });
+
+  function addMascotOption(emojiChar, labelText) {
+    if (!emojiChar) return;
+    const existing = Array.from(document.querySelectorAll(".mascot-btn")).find(b => b.dataset.mascot === emojiChar);
+    if (existing) {
+      selectMascot(emojiChar);
+      addEmojiDrawer.classList.remove("open");
+      return;
+    }
+
+    const btn = document.createElement("div");
+    btn.className = "mascot-btn";
+    btn.dataset.mascot = emojiChar;
+
+    const url = getAppleEmojiUrl(emojiChar);
+    if (url) {
+      btn.innerHTML = `<img class="apple-emoji-img" src="${url}" alt="${labelText}"><span class="m-name">${labelText}</span>`;
+    } else {
+      btn.innerHTML = `<span class="custom-char emoji">${emojiChar}</span><span class="m-name">${labelText}</span>`;
+    }
+
+    mascotGrid.appendChild(btn);
+    bindMascotClick(btn);
+    selectMascot(emojiChar);
+    playMascotBoopSound();
+    addEmojiDrawer.classList.remove("open");
+    showToast(`${emojiChar} Added!`);
+  }
+
+  document.querySelectorAll(".sad-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      addMascotOption(chip.dataset.addEmoji, chip.dataset.addName);
+    });
+  });
+
+  document.getElementById("customAddConfirmBtn").addEventListener("click", () => {
+    const val = document.getElementById("customEmojiInput").value.trim();
+    if (!val) return;
+    addMascotOption(val, "Custom");
+    document.getElementById("customEmojiInput").value = "";
+  });
+
+  document.getElementById("randomQuoteBtn").addEventListener("click", () => {
+    quoteInput.value = pickRandomQuote(currentOccasion);
+    playMascotBoopSound();
+  });
+
   document.querySelectorAll("#occasionPills .pill").forEach(pill => {
     pill.addEventListener("click", () => {
       document.querySelectorAll("#occasionPills .pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       applyPreset(pill.dataset.preset);
-      playMascotBoopSound();
-    });
-  });
-
-  document.querySelectorAll(".mascot-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectMascot(btn.dataset.mascot);
       playMascotBoopSound();
     });
   });
@@ -955,7 +1234,6 @@
     generatedFullUrl = buildUrl();
     document.getElementById("linkPreviewText").textContent = generatedFullUrl;
     document.getElementById("shareBox").classList.add("show");
-    playMascotBoopSound();
     showToast("Surprise Link Ready! ✨");
   });
 
@@ -1021,6 +1299,8 @@
   const noBtn = document.getElementById("noBtn");
   const yesBtn = document.getElementById("yesBtn");
   const playMascotEl = document.getElementById("playMascot");
+  const playMascotImg = document.getElementById("playMascotImg");
+  const playMascotFallback = document.getElementById("playMascotFallback");
 
   playMascotEl.addEventListener("click", () => {
     playMascotBoopSound();
@@ -1060,9 +1340,8 @@
     dodgeNoButton();
   });
 
+  // YES BUTTON: Silent reveal (No sound, no vibration)
   yesBtn.addEventListener("click", () => {
-    playSuccessChime();
-    triggerHaptic([60, 40, 120]);
     noBtn.style.display = "none";
     document.getElementById("questionStage").style.display = "none";
     document.getElementById("revealBox").style.display = "block";
@@ -1081,7 +1360,18 @@
     noBtn.style.display = "inline-block";
     document.getElementById("teaseMsg").textContent = "";
 
-    playMascotEl.textContent = data.m || "🐒";
+    const mascotChar = data.m || "🐒";
+    const appleUrl = getAppleEmojiUrl(mascotChar);
+    if (appleUrl) {
+      playMascotImg.src = appleUrl;
+      playMascotImg.style.display = "inline-block";
+      playMascotFallback.style.display = "none";
+    } else {
+      playMascotImg.style.display = "none";
+      playMascotFallback.textContent = mascotChar;
+      playMascotFallback.style.display = "inline-block";
+    }
+
     document.getElementById("playQuote").textContent = data.q || "";
     document.getElementById("playQuote").style.display = data.q ? "block" : "none";
     document.getElementById("playQuestion").textContent = data.t;
