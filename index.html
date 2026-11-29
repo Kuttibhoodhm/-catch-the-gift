@@ -213,17 +213,6 @@
     transform: translateY(-1px);
   }
 
-  .mascot-btn.add-btn {
-    border-style: dashed;
-    border-color: #bbbbbb;
-    background: var(--bg);
-  }
-
-  .mascot-btn.add-btn:hover {
-    border-color: var(--accent);
-    background: var(--surface);
-  }
-
   .add-emoji-drawer {
     display: none;
     margin-top: 10px;
@@ -306,6 +295,13 @@
   textarea {
     resize: vertical;
     min-height: 76px;
+  }
+
+  .hint-text {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 5px 0 0;
+    line-height: 1.4;
   }
 
   .row-2 {
@@ -537,8 +533,68 @@
     border: 1.5px solid var(--border);
     padding: 16px;
     border-radius: 16px;
-    margin: 14px 0 18px;
+    margin: 14px 0 16px;
     white-space: pre-wrap;
+    width: 100%;
+  }
+
+  /* SMART MEDIA REVEAL CONTAINER */
+  .media-reveal-box {
+    width: 100%;
+    margin: 0 0 16px;
+    display: none;
+  }
+
+  .media-reveal-box.show {
+    display: block;
+  }
+
+  .reveal-photo {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    display: block;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  }
+
+  .reveal-video-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    background: #000;
+  }
+
+  .reveal-video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .reveal-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.12s ease;
+  }
+
+  .reveal-link-btn:active {
+    transform: scale(0.98);
   }
 
   .from-tag {
@@ -822,7 +878,11 @@
       <span class="section-label">5. Final Gift Reveal Message</span>
       <textarea id="giftInput" placeholder="Write the secret surprise gift or heartfelt note shown after clicking Yes..."></textarea>
 
-      <span class="section-label">6. Your Name (Optional)</span>
+      <span class="section-label">6. Attach Photo / Video / Song / Gift Link (Optional)</span>
+      <input type="url" id="mediaLinkInput" placeholder="Paste Google Drive, Photos, YouTube, Spotify, or Image link..." />
+      <p class="hint-text">Direct image links &amp; YouTube songs display right inside the card; Drive/Photos/Spotify open as a surprise gift button!</p>
+
+      <span class="section-label">7. Your Name (Optional)</span>
       <input type="text" id="senderInput" placeholder="From..." />
 
       <button type="button" class="btn btn-primary" id="generateBtn">
@@ -874,6 +934,10 @@
       </div>
       <h2 class="gift-title">Surprise Unlocked!</h2>
       <div class="gift-message" id="playGift"></div>
+
+      <!-- Smart Media / Photo / Video / Link Reveal -->
+      <div class="media-reveal-box" id="mediaRevealBox"></div>
+
       <div class="from-tag" id="playSender"></div>
     </div>
 
@@ -1082,6 +1146,7 @@
   const yesInput = document.getElementById("yesInput");
   const noInput = document.getElementById("noInput");
   const giftInput = document.getElementById("giftInput");
+  const mediaLinkInput = document.getElementById("mediaLinkInput");
   const senderInput = document.getElementById("senderInput");
   const mascotGrid = document.getElementById("mascotGrid");
 
@@ -1212,7 +1277,7 @@
   }
 
   function getFormData() {
-    return {
+    const payload = {
       m: selectedMascot,
       q: quoteInput.value.trim(),
       t: questionInput.value.trim() || "Open your surprise gift?",
@@ -1221,6 +1286,11 @@
       g: giftInput.value.trim() || "A special surprise awaits you! 🎉",
       s: senderInput.value.trim()
     };
+    const linkVal = mediaLinkInput.value.trim();
+    if (linkVal) {
+      payload.l = linkVal;
+    }
+    return payload;
   }
 
   function buildUrl() {
@@ -1293,6 +1363,73 @@
       showToast("Copy failed, please select text manually.");
     }
   });
+
+  // --- SMART MEDIA RENDERING HELPER ---
+  function extractYouTubeId(url) {
+    const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = url.match(regExp);
+    return match ? match[1] : null;
+  }
+
+  function isDirectImageUrl(url) {
+    return /\.(jpeg|jpg|gif|png|webp|avif)(\?.*)?$/i.test(url);
+  }
+
+  function renderSmartMedia(rawUrl) {
+    const box = document.getElementById("mediaRevealBox");
+    box.innerHTML = "";
+    box.classList.remove("show");
+
+    if (!rawUrl) return;
+    let url = rawUrl.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+
+    const ytId = extractYouTubeId(url);
+    if (ytId) {
+      box.innerHTML = `
+        <div class="reveal-video-wrap">
+          <iframe src="https://www.youtube.com/embed/${ytId}" title="Surprise Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `;
+      box.classList.add("show");
+      return;
+    }
+
+    if (isDirectImageUrl(url)) {
+      const img = document.createElement("img");
+      img.className = "reveal-photo";
+      img.src = url;
+      img.alt = "Surprise Memory";
+      img.onerror = () => {
+        box.innerHTML = `<a class="reveal-link-btn" href="${url}" target="_blank" rel="noopener noreferrer"><span class="emoji">🎁</span><span>Open Surprise Photo / Media</span></a>`;
+      };
+      box.appendChild(img);
+      box.classList.add("show");
+      return;
+    }
+
+    // Google Drive, Google Photos, Spotify, or any external Gift Link
+    let btnLabel = "Open Surprise Media / Gift";
+    let btnIcon = "🎁";
+    if (/drive\.google\.com|photos\.google\.com|photos\.app\.goo\.gl/i.test(url)) {
+      btnLabel = "Open Surprise Photos / Video";
+      btnIcon = "📸";
+    } else if (/spotify\.com/i.test(url)) {
+      btnLabel = "Listen to Your Song on Spotify";
+      btnIcon = "🎵";
+    }
+
+    const linkBtn = document.createElement("a");
+    linkBtn.className = "reveal-link-btn";
+    linkBtn.href = url;
+    linkBtn.target = "_blank";
+    linkBtn.rel = "noopener noreferrer";
+    linkBtn.innerHTML = `<span class="emoji">${btnIcon}</span><span>${btnLabel}</span>`;
+    box.appendChild(linkBtn);
+    box.classList.add("show");
+  }
 
   // --- PLAYER LOGIC ---
   let teaseIdx = 0;
@@ -1378,6 +1515,7 @@
     yesBtn.textContent = data.y;
     noBtn.textContent = data.n;
     document.getElementById("playGift").textContent = data.g;
+    renderSmartMedia(data.l || "");
     document.getElementById("playSender").textContent = data.s ? `— With love, ${data.s}` : "";
 
     const ownBtn = document.getElementById("createOwnBtn");
@@ -1431,4 +1569,5 @@
 </script>
 </body>
 </html>
+
 
