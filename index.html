@@ -6,7 +6,7 @@
 <title>Kusruthi Gift — Interactive Surprise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Color+Emoji&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
@@ -45,7 +45,7 @@
   .container {
     width: 100%;
     max-width: 460px;
-    padding: 20px 18px 36px;
+    padding: 20px 18px 28px;
   }
 
   header {
@@ -293,10 +293,17 @@
   }
 
   .mascot-stage {
-    font-size: 74px;
+    font-size: 76px;
     line-height: 1;
     margin-bottom: 16px;
+    cursor: pointer;
+    user-select: none;
     animation: float 2.4s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+
+  .mascot-stage.boop {
+    animation: boopJump 0.4s ease;
   }
 
   .quote-text {
@@ -401,9 +408,151 @@
     display: inline-block;
   }
 
+  /* CREDITS FOOTER */
+  .credits-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 10px;
+  }
+
+  .credits-trigger {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .credits-trigger:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  /* CREATOR POPUP MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .modal-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 28px 24px 24px;
+    width: 100%;
+    max-width: 330px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    position: relative;
+    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .creator-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .modal-heading {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 2px;
+  }
+
+  .stylish-signature {
+    font-family: "Caveat", cursive;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin: 2px 0 8px;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+
+  .modal-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  .insta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .insta-btn:active {
+    transform: scale(0.97);
+  }
+
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
+  }
+
+  @keyframes boopJump {
+    0% { transform: scale(1) rotate(0deg); }
+    35% { transform: scale(1.25) rotate(-10deg); }
+    70% { transform: scale(1.15) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); }
   }
 
   @keyframes bounce {
@@ -441,23 +590,23 @@
         <button type="button" class="pill" data-preset="love"><span class="emoji">🖤</span> Special</button>
       </div>
 
-      <span class="section-label">2. Pick a Cute Mascot</span>
+      <span class="section-label">2. Pick a Mascot</span>
       <div class="mascots" id="mascotGrid">
-        <div class="mascot-btn active" data-mascot="🐶">
-          <span class="m-icon emoji">🐶</span>
-          <span class="m-name">Puppy</span>
+        <div class="mascot-btn active" data-mascot="🐒">
+          <span class="m-icon emoji">🐒</span>
+          <span class="m-name">Monkey</span>
         </div>
-        <div class="mascot-btn" data-mascot="🐱">
-          <span class="m-icon emoji">🐱</span>
-          <span class="m-name">Kitty</span>
+        <div class="mascot-btn" data-mascot="🐼">
+          <span class="m-icon emoji">🐼</span>
+          <span class="m-name">Panda</span>
         </div>
-        <div class="mascot-btn" data-mascot="🧸">
-          <span class="m-icon emoji">🧸</span>
-          <span class="m-name">Teddy</span>
+        <div class="mascot-btn" data-mascot="🦊">
+          <span class="m-icon emoji">🦊</span>
+          <span class="m-name">Fox</span>
         </div>
-        <div class="mascot-btn" data-mascot="🐰">
-          <span class="m-icon emoji">🐰</span>
-          <span class="m-name">Bunny</span>
+        <div class="mascot-btn" data-mascot="👻">
+          <span class="m-icon emoji">👻</span>
+          <span class="m-name">Ghost</span>
         </div>
       </div>
 
@@ -504,12 +653,16 @@
         </button>
       </div>
     </div>
+
+    <footer class="credits-footer">
+      <button type="button" class="credits-trigger" onclick="openCreditsModal()">Credits</button>
+    </footer>
   </div>
 
   <!-- RECEIVER / PLAYER VIEW -->
   <div id="playerView">
     <div class="stage-card" id="questionStage">
-      <div class="mascot-stage emoji" id="playMascot">🐶</div>
+      <div class="mascot-stage emoji" id="playMascot" title="Tap me!">🐒</div>
       <p class="quote-text" id="playQuote"></p>
       <h2 class="question-text" id="playQuestion"></h2>
 
@@ -528,14 +681,144 @@
     </div>
 
     <span class="make-own" id="createOwnBtn">Create your own Kusruthi Gift</span>
+
+    <footer class="credits-footer">
+      <button type="button" class="credits-trigger" onclick="openCreditsModal()">Credits</button>
+    </footer>
+  </div>
+
+  <!-- CREATOR / CREDITS POPUP MODAL -->
+  <div class="modal-backdrop" id="creditsModal" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeCreditsModal()" aria-label="Close">✕</button>
+      <div class="creator-pill">CREATOR</div>
+      <p class="modal-heading">Designed &amp; Built by</p>
+      <div class="stylish-signature">Adithyan</div>
+      <p class="modal-sub">Kusruthi Gift — Interactive Surprise Cards</p>
+      <a class="insta-btn" href="https://instagram.com/4dh1_.n6d" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Follow on Instagram</span>
+      </a>
+    </div>
   </div>
 
   <div class="toast" id="toast">Copied!</div>
 
 <script>
+  // --- CUTE SOUND ENGINE (Web Audio API - No external audio files needed) ---
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  // Playful "Boing / Dodge" sound when No button runs away
+  function playDodgeSound() {
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.22);
+
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    } catch (e) {}
+  }
+
+  // Cute "Bloop" squeak when tapping the mascot emoji
+  function playMascotBoopSound() {
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(480, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    } catch (e) {}
+  }
+
+  // Magical celebratory chime melody when clicking Yes
+  function playSuccessChime() {
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+      notes.forEach((freq, idx) => {
+        const now = audioCtx.currentTime + idx * 0.085;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      });
+    } catch (e) {}
+  }
+
+  function triggerHaptic(pattern) {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(pattern); } catch (e) {}
+    }
+  }
+
+  // --- CREDITS MODAL CONTROLS ---
+  function openCreditsModal() {
+    playMascotBoopSound();
+    triggerHaptic(20);
+    document.getElementById("creditsModal").classList.add("open");
+  }
+
+  function closeCreditsModal() {
+    document.getElementById("creditsModal").classList.remove("open");
+  }
+
+  function handleBackdropClick(e) {
+    if (e.target.id === "creditsModal") {
+      closeCreditsModal();
+    }
+  }
+
+  // --- APP PRESETS & STATE ---
   const presets = {
     birthday: {
-      mascot: "🐶",
+      mascot: "🐒",
       quote: "Another year wiser, cooler, and even more awesome! ✨",
       question: "Do you want to open your Birthday Gift? 🎂",
       yes: "Yes, Open! 🎁",
@@ -543,7 +826,7 @@
       gift: "Happy Birthday! 🎉 Wishing you endless happiness, good health, and a surprise treat waiting for you today! 🍰🎈"
     },
     anniversary: {
-      mascot: "🧸",
+      mascot: "🐼",
       quote: "Every moment with you feels like my favorite memory. 🖤",
       question: "Ready for our Anniversary Surprise? 💍",
       yes: "Yes, Always! ❤️",
@@ -551,7 +834,7 @@
       gift: "Happy Anniversary! 🥂 Thank you for making life so special. Here is to many more years together! ✨"
     },
     sorry: {
-      mascot: "🥺",
+      mascot: "🦊",
       quote: "I messed up, and my day feels incomplete without your smile...",
       question: "Will you forgive me? 🥺",
       yes: "Yes, Forgiven 🤍",
@@ -559,7 +842,7 @@
       gift: "Thank you for forgiving me! 🤗 Promise to make it up to you with your favorite treat soon! 🍫"
     },
     love: {
-      mascot: "🐰",
+      mascot: "👻",
       quote: "Just a little reminder of how special you are to me. ✨",
       question: "Tap Yes to claim your surprise! 💌",
       yes: "Claim Gift 🎁",
@@ -577,7 +860,7 @@
     "Haha, almost had it! 😂"
   ];
 
-  let selectedMascot = "🐶";
+  let selectedMascot = "🐒";
   let generatedFullUrl = "";
 
   const quoteInput = document.getElementById("quoteInput");
@@ -617,11 +900,15 @@
       document.querySelectorAll("#occasionPills .pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       applyPreset(pill.dataset.preset);
+      playMascotBoopSound();
     });
   });
 
   document.querySelectorAll(".mascot-btn").forEach(btn => {
-    btn.addEventListener("click", () => selectMascot(btn.dataset.mascot));
+    btn.addEventListener("click", () => {
+      selectMascot(btn.dataset.mascot);
+      playMascotBoopSound();
+    });
   });
 
   function encodePayload(obj) {
@@ -668,6 +955,7 @@
     generatedFullUrl = buildUrl();
     document.getElementById("linkPreviewText").textContent = generatedFullUrl;
     document.getElementById("shareBox").classList.add("show");
+    playMascotBoopSound();
     showToast("Surprise Link Ready! ✨");
   });
 
@@ -728,12 +1016,24 @@
     }
   });
 
-  // PLAYER LOGIC
+  // --- PLAYER LOGIC ---
   let teaseIdx = 0;
   const noBtn = document.getElementById("noBtn");
   const yesBtn = document.getElementById("yesBtn");
+  const playMascotEl = document.getElementById("playMascot");
+
+  playMascotEl.addEventListener("click", () => {
+    playMascotBoopSound();
+    triggerHaptic(30);
+    playMascotEl.classList.remove("boop");
+    void playMascotEl.offsetWidth;
+    playMascotEl.classList.add("boop");
+  });
 
   function dodgeNoButton() {
+    playDodgeSound();
+    triggerHaptic([35, 30, 35]);
+
     const padding = 24;
     const btnRect = noBtn.getBoundingClientRect();
     const maxX = window.innerWidth - btnRect.width - padding;
@@ -761,6 +1061,8 @@
   });
 
   yesBtn.addEventListener("click", () => {
+    playSuccessChime();
+    triggerHaptic([60, 40, 120]);
     noBtn.style.display = "none";
     document.getElementById("questionStage").style.display = "none";
     document.getElementById("revealBox").style.display = "block";
@@ -779,7 +1081,7 @@
     noBtn.style.display = "inline-block";
     document.getElementById("teaseMsg").textContent = "";
 
-    document.getElementById("playMascot").textContent = data.m || "🐶";
+    playMascotEl.textContent = data.m || "🐒";
     document.getElementById("playQuote").textContent = data.q || "";
     document.getElementById("playQuote").style.display = data.q ? "block" : "none";
     document.getElementById("playQuestion").textContent = data.t;
@@ -802,14 +1104,14 @@
   }
 
   function fireConfetti() {
-    const emojis = ["🎉", "✨", "🖤", "🤍", "🎁", "🎈"];
-    for (let i = 0; i < 28; i++) {
+    const emojis = ["🎉", "✨", "❤️", "🤍", "🎁", "🎈", "🌸"];
+    for (let i = 0; i < 34; i++) {
       const el = document.createElement("div");
       el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.position = "fixed";
       el.style.left = Math.random() * 100 + "vw";
       el.style.top = "-30px";
-      el.style.fontSize = (18 + Math.random() * 14) + "px";
+      el.style.fontSize = (18 + Math.random() * 16) + "px";
       el.style.zIndex = "9999";
       el.style.pointerEvents = "none";
       el.style.transition = `transform ${1.5 + Math.random() * 1.5}s linear, opacity 2.5s ease`;
@@ -839,3 +1141,4 @@
 </script>
 </body>
 </html>
+
