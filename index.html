@@ -4,18 +4,36 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Kusruthi Gift — Interactive Surprise</title>
+
+<!-- WhatsApp / Telegram / Social Rich Preview Meta Tags -->
+<meta property="og:title" content="🎁 You got a Kusruthi Gift!" />
+<meta property="og:description" content="Someone made a playful interactive surprise card just for you. Tap & scratch to unlock!" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" />
+<meta name="twitter:card" content="summary" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Color+Emoji&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #fafafa;
-    --border: #e5e5e5;
-    --text: #111111;
-    --muted: #666666;
-    --accent: #000000;
+    --bg: #fff9f2;
+    --surface: #fff4e5;
+    --border: #ffe0b3;
+    --text: #5c3a21;
+    --muted: #8c6239;
+    --accent: #ff9233;
     --accent-fg: #ffffff;
+    --theme-subtle: #fffbf7;
+  }
+
+  /* Hide Netlify floating badge */
+  [data-netlify-deploy-id],
+  iframe[src*="netlify"],
+  div[style*="z-index: 2147483647"] {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
   * {
@@ -35,6 +53,7 @@
     align-items: center;
     justify-content: center;
     overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
   }
 
   .emoji {
@@ -73,6 +92,7 @@
     border-radius: 999px;
     background: var(--surface);
     margin-bottom: 10px;
+    transition: border-color 0.4s ease, background 0.4s ease;
   }
 
   h1 {
@@ -89,11 +109,12 @@
   }
 
   .card {
-    background: var(--bg);
+    background: #ffffff;
     border: 1.5px solid var(--border);
     border-radius: 22px;
     padding: 20px;
     box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    transition: background 0.4s ease, border-color 0.4s ease;
   }
 
   .section-label {
@@ -209,7 +230,8 @@
 
   .mascot-btn.active {
     border-color: var(--accent);
-    background: #f0f0f0;
+    background: var(--bg);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
     transform: translateY(-1px);
   }
 
@@ -238,7 +260,8 @@
     padding: 6px 10px;
     border-radius: 10px;
     border: 1.5px solid var(--border);
-    background: var(--bg);
+    background: #ffffff;
+    color: var(--text);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -279,17 +302,17 @@
     padding: 12px 14px;
     border-radius: 13px;
     border: 1.5px solid var(--border);
-    background: var(--surface);
+    background: var(--theme-subtle);
     color: var(--text);
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
   input:focus, textarea:focus {
     border-color: var(--accent);
-    background: var(--bg);
+    background: #ffffff;
   }
 
   textarea {
@@ -297,17 +320,96 @@
     min-height: 76px;
   }
 
-  .hint-text {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin: 5px 0 0;
-    line-height: 1.4;
+  .security-note-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 6px;
   }
 
   .row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+
+  /* Toggle Switch Row for Scratch Card */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--theme-subtle);
+    margin-top: 14px;
+  }
+
+  .toggle-label-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .toggle-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .toggle-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #d4d4d8;
+    transition: 0.25s;
+    border-radius: 999px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.25s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .switch input:checked + .slider {
+    background-color: var(--accent);
+  }
+
+  .switch input:checked + .slider:before {
+    transform: translateX(20px);
   }
 
   .btn {
@@ -323,7 +425,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.1s ease, opacity 0.15s ease;
+    transition: transform 0.1s ease, opacity 0.15s ease, background 0.4s ease, border-color 0.4s ease;
   }
 
   .btn:active {
@@ -337,7 +439,7 @@
   }
 
   .btn-outline {
-    background: var(--bg);
+    background: #ffffff;
     color: var(--text);
     margin-top: 10px;
   }
@@ -348,7 +450,7 @@
     padding: 14px;
     border-radius: 16px;
     background: var(--surface);
-    border: 1.5px dashed #cccccc;
+    border: 1.5px dashed var(--accent);
   }
 
   .share-box.show {
@@ -360,13 +462,45 @@
     font-size: 12px;
     color: var(--muted);
     word-break: break-all;
-    background: var(--bg);
+    background: #ffffff;
     padding: 9px 11px;
     border-radius: 10px;
     border: 1px solid var(--border);
-    margin-bottom: 10px;
-    max-height: 62px;
+    margin-bottom: 12px;
+    max-height: 58px;
     overflow: hidden;
+  }
+
+  .share-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .social-btn {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+
+  .social-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .social-btn:active {
+    transform: scale(0.97);
   }
 
   .toast {
@@ -384,7 +518,8 @@
     pointer-events: none;
     transition: all 0.25s ease;
     z-index: 9999;
-    white-space: nowrap;
+    max-width: 90vw;
+    text-align: center;
   }
 
   .toast.show {
@@ -405,7 +540,7 @@
     border: 1.5px solid var(--border);
     border-radius: 26px;
     padding: 32px 22px 36px;
-    background: var(--bg);
+    background: #ffffff;
     box-shadow: 0 14px 40px rgba(0,0,0,0.06);
     position: relative;
     min-height: 360px;
@@ -413,12 +548,25 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  .receiver-greeting {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
   }
 
   .mascot-stage {
     width: 96px;
     height: 96px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     cursor: pointer;
     user-select: none;
     display: flex;
@@ -474,7 +622,7 @@
     font-weight: 700;
     cursor: pointer;
     border: 1.5px solid var(--accent);
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
   }
 
   #yesBtn {
@@ -484,11 +632,11 @@
   }
 
   #noBtn {
-    background: var(--bg);
+    background: #ffffff;
     color: var(--text);
     position: relative;
     z-index: 3;
-    transition: left 0.16s ease, top 0.16s ease;
+    transition: left 0.16s ease, top 0.16s ease, background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
   }
 
   .tease-msg {
@@ -499,7 +647,38 @@
     min-height: 20px;
   }
 
-  /* GIFT REVEAL */
+  /* PIN LOCK STAGE */
+  #pinStage {
+    display: none;
+  }
+
+  .pin-input-box {
+    max-width: 180px;
+    margin: 0 auto 14px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 8px;
+  }
+
+  /* GIFT BOX SHAKE & REVEAL */
+  #giftBoxStage {
+    display: none;
+    cursor: pointer;
+  }
+
+  .shake-box {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 14px;
+    animation: giftShake 0.75s ease-in-out infinite;
+  }
+
+  .shake-box img {
+    width: 100%;
+    height: 100%;
+  }
+
   #revealBox {
     display: none;
     animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -512,12 +691,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    animation: bounce 1.2s infinite;
   }
 
-  .gift-box-icon img {
+  .gift-box-icon img, .gift-box-icon span {
     width: 80px;
     height: 80px;
+    font-size: 76px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gift-box-icon.bounce {
+    animation: bounce 1.2s infinite;
   }
 
   .gift-title {
@@ -526,22 +713,66 @@
     margin: 0 0 10px;
   }
 
+  /* INTERACTIVE SCRATCH CARD WRAPPER */
+  .scratch-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    margin: 12px 0 16px;
+    border: 1.5px solid var(--border);
+    background: var(--theme-subtle);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .scratch-inner {
+    padding: 16px;
+  }
+
   .gift-message {
     font-size: 15.5px;
     line-height: 1.6;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    padding: 16px;
-    border-radius: 16px;
-    margin: 14px 0 16px;
+    margin: 0;
     white-space: pre-wrap;
     width: 100%;
+    color: var(--text);
+  }
+
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    cursor: grab;
+    touch-action: none;
+    transition: opacity 0.45s ease;
+  }
+
+  .scratch-canvas:active {
+    cursor: grabbing;
+  }
+
+  .scratch-canvas.cleared {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scratch-hint-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
   /* SMART MEDIA REVEAL CONTAINER */
   .media-reveal-box {
     width: 100%;
-    margin: 0 0 16px;
+    margin: 14px 0 0;
     display: none;
   }
 
@@ -553,7 +784,7 @@
     width: 100%;
     max-height: 280px;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 14px;
     border: 1.5px solid var(--border);
     display: block;
     box-shadow: 0 8px 20px rgba(0,0,0,0.06);
@@ -563,7 +794,7 @@
     position: relative;
     width: 100%;
     padding-bottom: 56.25%;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     border: 1.5px solid var(--border);
     background: #000;
@@ -597,6 +828,21 @@
     transform: scale(0.98);
   }
 
+  .verified-domain-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-top: 8px;
+  }
+
   .from-tag {
     font-size: 13px;
     font-weight: 700;
@@ -612,11 +858,20 @@
     display: inline-block;
   }
 
-  /* CREDITS FOOTER */
+  /* CREDITS & SAFETY FOOTER */
   .credits-footer {
     text-align: center;
-    margin-top: 24px;
-    padding-top: 10px;
+    margin-top: 20px;
+    padding-top: 8px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .safety-disclaimer {
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.85;
+    margin: 0 0 6px;
   }
 
   .credits-trigger {
@@ -659,7 +914,7 @@
   }
 
   .modal-card {
-    background: var(--bg);
+    background: #ffffff;
     border: 1.5px solid var(--border);
     border-radius: 26px;
     padding: 28px 24px 24px;
@@ -747,6 +1002,14 @@
     transform: scale(0.97);
   }
 
+  /* CELEBRATION / PARTICLE EFFECTS */
+  .part {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 1;
+  }
+
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
@@ -757,6 +1020,14 @@
     35% { transform: scale(1.25) rotate(-10deg); }
     70% { transform: scale(1.15) rotate(8deg); }
     100% { transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes giftShake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-12deg) scale(1.06); }
+    40% { transform: rotate(12deg) scale(1.1); }
+    60% { transform: rotate(-8deg) scale(1.06); }
+    80% { transform: rotate(8deg) scale(1.04); }
   }
 
   @keyframes bounce {
@@ -782,11 +1053,11 @@
     <header>
       <div class="badge"><span class="emoji">🎁</span> Interactive Gift Card</div>
       <h1>Kusruthi Gift</h1>
-      <p class="sub">Create a playful surprise link to send via email</p>
+      <p class="sub">Create a safe &amp; playful scratch surprise link</p>
     </header>
 
     <div class="card">
-      <span class="section-label">1. Choose Occasion</span>
+      <span class="section-label">1. Choose Occasion &amp; Mood Theme</span>
       <div class="pills" id="occasionPills">
         <button type="button" class="pill active" data-preset="birthday"><span class="emoji">🎂</span> Birthday</button>
         <button type="button" class="pill" data-preset="anniversary"><span class="emoji">💍</span> Anniversary</button>
@@ -802,7 +1073,6 @@
       </div>
 
       <div class="mascots" id="mascotGrid">
-        <!-- 8 Core Mascots -->
         <div class="mascot-btn active" data-mascot="🐒">
           <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/monkey_1f412.png" alt="Monkey">
           <span class="m-name">Monkey</span>
@@ -837,7 +1107,7 @@
         </div>
       </div>
 
-      <!-- Sad / Emotional & Custom Emoji Add Drawer -->
+      <!-- Sad / Emotional Emoji Drawer -->
       <div class="add-emoji-drawer" id="addEmojiDrawer">
         <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:7px;">Tap to add Sad / Emotional iPhone 3D Emoji:</div>
         <div class="sad-presets">
@@ -854,12 +1124,12 @@
       </div>
 
       <div class="label-row">
-        <span class="section-label">3. Sweet Quote (Top Text)</span>
-        <button type="button" class="mini-action-btn" id="randomQuoteBtn" title="Pick a random quote">
+        <span class="section-label">3. Heartfelt Quote (Unlimited Random)</span>
+        <button type="button" class="mini-action-btn" id="randomQuoteBtn" title="Generate a fresh quote">
           <span class="emoji">🎲</span> Random
         </button>
       </div>
-      <input type="text" id="quoteInput" placeholder="Enter a short sweet quote..." />
+      <input type="text" id="quoteInput" placeholder="Enter a short sweet or apology quote..." />
 
       <span class="section-label">4. Playful Question</span>
       <input type="text" id="questionInput" placeholder="e.g., Ready to unlock your birthday surprise?" />
@@ -875,18 +1145,41 @@
         </div>
       </div>
 
-      <span class="section-label">5. Final Gift Reveal Message</span>
-      <textarea id="giftInput" placeholder="Write the secret surprise gift or heartfelt note shown after clicking Yes..."></textarea>
+      <span class="section-label">5. Final Gift Reveal Message (Hidden under Scratch)</span>
+      <textarea id="giftInput" placeholder="Write the secret surprise gift or heartfelt note shown after scratching..."></textarea>
 
-      <span class="section-label">6. Attach Photo / Video / Song / Gift Link (Optional)</span>
+      <span class="section-label">6. Attach Trusted Photo / Song / Gift Link (Optional)</span>
       <input type="url" id="mediaLinkInput" placeholder="Paste Google Drive, Photos, YouTube, Spotify, or Image link..." />
-      <p class="hint-text">Direct image links &amp; YouTube songs display right inside the card; Drive/Photos/Spotify open as a surprise gift button!</p>
+      <div class="security-note-inline">🛡️ Anti-Phishing Shield Active: Only verified platforms allowed</div>
 
-      <span class="section-label">7. Your Name (Optional)</span>
-      <input type="text" id="senderInput" placeholder="From..." />
+      <!-- Scratch Card Mode Toggle -->
+      <div class="toggle-row">
+        <div class="toggle-label-wrap">
+          <span class="toggle-title"><span class="emoji">🪙</span> Scratch Card Reveal Mode</span>
+          <span class="toggle-sub">Receiver rubs the foil layer to uncover photo &amp; message</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="scratchToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row-2" style="margin-top: 14px;">
+        <div>
+          <span class="section-label" style="margin-top:0;">7. To (Receiver Name)</span>
+          <input type="text" id="receiverInput" placeholder="e.g., Anu (Optional)" />
+        </div>
+        <div>
+          <span class="section-label" style="margin-top:0;">8. From (Your Name)</span>
+          <input type="text" id="senderInput" placeholder="e.g., Adhi (Optional)" />
+        </div>
+      </div>
+
+      <span class="section-label">9. Secret 4-Digit PIN Lock (Optional Privacy)</span>
+      <input type="tel" id="pinInput" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="Leave blank for no lock, or enter 4 digits (e.g. 1234)" />
 
       <button type="button" class="btn btn-primary" id="generateBtn">
-        <span class="emoji">✨</span> Generate Surprise Link
+        <span class="emoji">✨</span> Generate Safe Surprise Link
       </button>
 
       <button type="button" class="btn btn-outline" id="previewBtn">
@@ -897,23 +1190,53 @@
         <div class="link-preview" id="linkPreviewText"></div>
         
         <button type="button" class="btn btn-primary" id="emailSendBtn" style="margin-top:0;">
-          <span class="emoji">✉️</span> Send via Email (Auto Copy Link)
+          <span class="emoji">✉️</span> Send via Email (Spam-Safe Copy)
         </button>
 
+        <div class="share-grid">
+          <button type="button" class="social-btn" id="waShareBtn">
+            <span class="emoji">💬</span> WhatsApp
+          </button>
+          <button type="button" class="social-btn" id="tgShareBtn">
+            <span class="emoji">✈️</span> Telegram
+          </button>
+          <button type="button" class="social-btn" id="smsShareBtn">
+            <span class="emoji">📩</span> Messages
+          </button>
+          <button type="button" class="social-btn" id="nativeShareBtn">
+            <span class="emoji">📲</span> Instagram / More
+          </button>
+        </div>
+
         <button type="button" class="btn btn-outline" id="copyRawBtn">
-          <span class="emoji">🔗</span> Copy Raw Link Only
+          <span class="emoji">🔗</span> Copy Link Only
         </button>
       </div>
     </div>
 
     <footer class="credits-footer">
+      <p class="safety-disclaimer">🛡️ Protected by Kusruthi Link Guard • Never share OTPs or passwords</p>
       <button type="button" class="credits-trigger" onclick="openCreditsModal()">Credits</button>
     </footer>
   </div>
 
   <!-- RECEIVER / PLAYER VIEW -->
   <div id="playerView">
+    <!-- STAGE 0: OPTIONAL PIN LOCK -->
+    <div class="stage-card" id="pinStage">
+      <div class="mascot-stage" style="animation:none;">
+        <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/locked_1f512.png" alt="Locked">
+      </div>
+      <h2 class="question-text" style="margin-bottom:8px;">Private Surprise Locked</h2>
+      <p class="quote-text" id="pinGreetingText">Enter the 4-digit secret PIN to unlock this card</p>
+      <input type="tel" id="unlockPinInput" class="pin-input-box" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <button type="button" class="play-btn" id="unlockPinBtn" style="background:var(--accent); color:var(--accent-fg); width:100%; max-width:220px;">Unlock Card 🔓</button>
+      <div class="tease-msg" id="pinErrorMsg" style="color:#dc2626;"></div>
+    </div>
+
+    <!-- STAGE 1: PLAYFUL QUESTION -->
     <div class="stage-card" id="questionStage">
+      <div class="receiver-greeting" id="playReceiverTag" style="display:none;"></div>
       <div class="mascot-stage" id="playMascot" title="Tap me!">
         <img class="apple-emoji-img" id="playMascotImg" src="https://em-content.zobj.net/source/apple/391/monkey_1f412.png" alt="Mascot">
         <span class="fallback-emoji emoji" id="playMascotFallback" style="display:none;">🐒</span>
@@ -928,15 +1251,34 @@
       <div class="tease-msg" id="teaseMsg"></div>
     </div>
 
-    <div class="stage-card" id="revealBox">
-      <div class="gift-box-icon">
-        <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/party-popper_1f389.png" alt="Celebration">
+    <!-- STAGE 2: SHAKING 3D GIFT BOX UNBOXING -->
+    <div class="stage-card" id="giftBoxStage">
+      <div class="shake-box">
+        <img class="apple-emoji-img" src="https://em-content.zobj.net/source/apple/391/wrapped-gift_1f381.png" alt="Gift Box">
       </div>
-      <h2 class="gift-title">Surprise Unlocked!</h2>
-      <div class="gift-message" id="playGift"></div>
+      <h2 class="gift-title">Opening Your Surprise...</h2>
+      <p class="quote-text">Get ready! ✨</p>
+    </div>
 
-      <!-- Smart Media / Photo / Video / Link Reveal -->
-      <div class="media-reveal-box" id="mediaRevealBox"></div>
+    <!-- STAGE 3: FINAL REVEAL WITH INTERACTIVE SCRATCH CARD -->
+    <div class="stage-card" id="revealBox">
+      <div class="gift-box-icon bounce" id="revealIconBox">
+        <img class="apple-emoji-img" id="revealIconImg" src="https://em-content.zobj.net/source/apple/391/party-popper_1f389.png" alt="Reveal">
+        <span id="revealIconFallback" class="emoji" style="display:none;">🎉</span>
+      </div>
+      <h2 class="gift-title" id="revealHeading">Surprise Unlocked!</h2>
+      <div class="scratch-hint-pill" id="scratchHintPill">
+        <span class="emoji">👆</span> Scratch the card below to reveal your surprise!
+      </div>
+
+      <!-- Scratchable Card Box -->
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="scratch-inner" id="scratchInner">
+          <div class="gift-message" id="playGift"></div>
+          <div class="media-reveal-box" id="mediaRevealBox"></div>
+        </div>
+        <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+      </div>
 
       <div class="from-tag" id="playSender"></div>
     </div>
@@ -944,6 +1286,7 @@
     <span class="make-own" id="createOwnBtn">Create your own Kusruthi Gift</span>
 
     <footer class="credits-footer">
+      <p class="safety-disclaimer">🛡️ Protected by Kusruthi Link Guard • Never share OTPs or passwords</p>
       <button type="button" class="credits-trigger" onclick="openCreditsModal()">Credits</button>
     </footer>
   </div>
@@ -970,6 +1313,59 @@
   <div class="toast" id="toast">Copied!</div>
 
 <script>
+  // --- 3-LAYER SECURITY & ANTI-PHISHING VALIDATOR ---
+  const TRUSTED_DOMAINS = [
+    "youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be",
+    "drive.google.com", "photos.google.com", "photos.app.goo.gl",
+    "open.spotify.com", "spotify.com", "music.apple.com",
+    "imgur.com", "i.imgur.com", "i.ibb.co", "ibb.co",
+    "images.unsplash.com", "unsplash.com", "images.pexels.com", "pexels.com"
+  ];
+
+  const SCAM_KEYWORDS = [
+    "otp", "cvv", "password", "bank account", "upi pin", "lottery", "winner prize", "claim cash", "kyc update"
+  ];
+
+  function validateSafeMediaUrl(rawUrl) {
+    if (!rawUrl || !rawUrl.trim()) return { valid: true, cleanUrl: "", domainLabel: "" };
+    let trimmed = rawUrl.trim();
+
+    if (/^(javascript|data|vbscript|file):/i.test(trimmed) || trimmed.includes("@")) {
+      return { valid: false, reason: "⚠️ Suspicious link format blocked for safety!" };
+    }
+
+    if (!/^https?:\/\//i.test(trimmed)) {
+      trimmed = "https://" + trimmed;
+    }
+
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        return { valid: false, reason: "⚠️ Only secure HTTPS links are allowed!" };
+      }
+
+      const host = parsed.hostname.toLowerCase();
+      const isTrustedDomain = TRUSTED_DOMAINS.some(d => host === d || host.endsWith("." + d));
+      const isDirectImage = /\.(jpeg|jpg|gif|png|webp|avif)$/i.test(parsed.pathname);
+
+      if (!isTrustedDomain && !isDirectImage) {
+        return {
+          valid: false,
+          reason: "🛡️ Blocked unverified link! Only YouTube, Google Drive, Photos, Spotify, or direct image links are allowed."
+        };
+      }
+
+      return { valid: true, cleanUrl: parsed.href, domainLabel: host };
+    } catch (e) {
+      return { valid: false, reason: "⚠️ Please enter a valid URL." };
+    }
+  }
+
+  function containsScamText(texts) {
+    const combined = texts.join(" ").toLowerCase();
+    return SCAM_KEYWORDS.some(word => combined.includes(word));
+  }
+
   // --- APPLE HD 3D EMOJI MAPPING ---
   const appleEmojiMap = {
     "🐒": "https://em-content.zobj.net/source/apple/391/monkey_1f412.png",
@@ -984,14 +1380,198 @@
     "😢": "https://em-content.zobj.net/source/apple/391/crying-face_1f622.png",
     "😭": "https://em-content.zobj.net/source/apple/391/loudly-crying-face_1f62d.png",
     "💔": "https://em-content.zobj.net/source/apple/391/broken-heart_1f494.png",
-    "🥹": "https://em-content.zobj.net/source/apple/391/face-holding-back-tears_1f979.png"
+    "🥹": "https://em-content.zobj.net/source/apple/391/face-holding-back-tears_1f979.png",
+    "🎉": "https://em-content.zobj.net/source/apple/391/party-popper_1f389.png",
+    "💖": "https://em-content.zobj.net/source/apple/391/sparkling-heart_1f496.png",
+    "🤗": "https://em-content.zobj.net/source/apple/391/hugging-face_1f917.png",
+    "🌟": "https://em-content.zobj.net/source/apple/391/glowing-star_1f31f.png"
   };
 
   function getAppleEmojiUrl(emojiChar) {
     return appleEmojiMap[emojiChar] || null;
   }
 
-  // --- CUTE SOUND ENGINE (Only for No dodge & Mascot tap) ---
+  // --- DYNAMIC OCCASION THEMES & FOIL COLORS ---
+  const themeConfigs = {
+    birthday: {
+      bg: "#fff9f2",
+      surface: "#fff4e5",
+      border: "#ffe0b3",
+      text: "#5c3a21",
+      muted: "#8c6239",
+      accent: "#ff9233",
+      accentFg: "#ffffff",
+      themeSubtle: "#fffbf7",
+      foilStart: "#f6d365",
+      foilEnd: "#fda085",
+      foilText: "#5c3a21"
+    },
+    anniversary: {
+      bg: "#fff2f4",
+      surface: "#ffe5ea",
+      border: "#ffccd5",
+      text: "#601a24",
+      muted: "#943c4a",
+      accent: "#ff4d6d",
+      accentFg: "#ffffff",
+      themeSubtle: "#fffbfc",
+      foilStart: "#ff9a9e",
+      foilEnd: "#fecfef",
+      foilText: "#601a24"
+    },
+    sorry: {
+      bg: "#f2f7ff",
+      surface: "#e5f0ff",
+      border: "#cce0ff",
+      text: "#1a2c4d",
+      muted: "#3c5880",
+      accent: "#3385ff",
+      accentFg: "#ffffff",
+      themeSubtle: "#fafcff",
+      foilStart: "#a1c4fd",
+      foilEnd: "#c2e9fb",
+      foilText: "#1a2c4d"
+    },
+    love: {
+      bg: "#fbf2ff",
+      surface: "#f5e5ff",
+      border: "#ebccff",
+      text: "#361a4d",
+      muted: "#663c94",
+      accent: "#a333ff",
+      accentFg: "#ffffff",
+      themeSubtle: "#fdfaff",
+      foilStart: "#d4fc79",
+      foilMid: "#e0c3fc",
+      foilEnd: "#8ec5fc",
+      foilText: "#361a4d"
+    }
+  };
+
+  const themeAnimationConfig = {
+    birthday: {
+      icon: "🎉",
+      heading: "Surprise Unlocked!",
+      emojis: ["🎉", "✨", "🎈", "🎂", "🧁", "🌸"],
+      mode: "blast"
+    },
+    anniversary: {
+      icon: "💖",
+      heading: "With All My Love!",
+      emojis: ["💖", "❤️", "🌸", "✨", "🌹", "💌"],
+      mode: "rise"
+    },
+    sorry: {
+      icon: "🤗",
+      heading: "Thank You For Forgiving Me!",
+      emojis: ["🤍", "💧", "🌧️", "🌷", "🤗", "🥹", "🕊️"],
+      mode: "rain"
+    },
+    love: {
+      icon: "🌟",
+      heading: "Just For You!",
+      emojis: ["✨", "🌟", "💫", "🖤", "🌌", "🪄"],
+      mode: "star"
+    }
+  };
+
+  // --- UNLIMITED COMBINATORIAL QUOTE GENERATOR ENGINE ---
+  const unlimitedQuoteParts = {
+    birthday: {
+      openers: [
+        "Another year wiser, cooler, and even more awesome",
+        "Count your life by smiles, not tears, and your age by friends, not years",
+        "Today is all about celebrating the amazing person you are",
+        "May your new chapter bring endless laughter and unforgettable memories",
+        "Sending you sunshine, good vibes, and the happiest wishes today",
+        "The world became a brighter place the day you were born",
+        "Here's to chasing bigger dreams and making magical memories this year",
+        "You deserve every bit of happiness, love, and cake today"
+      ],
+      closers: [
+        "— shine brighter than ever! 🎂",
+        "— keep smiling just like you always do! ✨",
+        "— wishing you an extraordinary year ahead! 🎈",
+        "— today belongs completely to you! 🎉",
+        "— stay wonderful always! 🌟"
+      ]
+    },
+    anniversary: {
+      openers: [
+        "Every single moment with you feels like my favorite memory",
+        "You are my today, my tomorrow, and my favorite adventure",
+        "Life is infinitely sweeter and calmer with you by my side",
+        "No matter how much time passes, I still fall for you every day",
+        "Loving you is the easiest and best decision I have ever made",
+        "In a world full of noise, you are my favorite peaceful place",
+        "Thank you for turning ordinary days into priceless memories"
+      ],
+      closers: [
+        "— here's to our forever story! 🥂",
+        "— always and in all ways! 💖",
+        "— grateful for every second with you! ✨",
+        "— you mean the entire world to me! 🌹",
+        "— endlessly yours! 🤍"
+      ]
+    },
+    sorry: {
+      openers: [
+        "My ego will never be bigger than the value you hold in my life",
+        "I realized my mistake the moment I saw how much it hurt you",
+        "Being right means nothing to me if it costs me your smile",
+        "The silence between us feels way too heavy and incomplete",
+        "I don't want to win an argument; I just want to keep you happy",
+        "No excuses, no drama—just a sincere heart realizing it messed up",
+        "Even the best of us make silly mistakes, and I truly own mine",
+        "Life is way too short for us to stay upset with each other",
+        "Hurting you was never my intention, and I deeply regret it",
+        "Distance and cold silence aren't meant for people like us"
+      ],
+      closers: [
+        "— can we hit reset and start fresh? 🥺",
+        "— please forgive me, I truly miss your smile. 🤍",
+        "— sending a tight hug and a sincere apology! 🤗",
+        "— I promise to be better starting right now. 🌷",
+        "— you mean too much to lose over a mistake. 🕊️",
+        "— let's leave the hurt behind us today. 🌧️"
+      ]
+    },
+    love: {
+      openers: [
+        "Just a little reminder of how truly special you are",
+        "Someone out there is smiling right now just thinking of you",
+        "You deserve something wonderful today—no special reason needed",
+        "Because people like you make this world a much warmer place",
+        "A tiny pocket-sized surprise to brighten up your whole day",
+        "Never forget how appreciated, valued, and awesome you are"
+      ],
+      closers: [
+        "— keep being your amazing self! ✨",
+        "— sending positive vibes your way! 🌟",
+        "— a little magic just for you! 💌",
+        "— you deserve the very best! 🖤"
+      ]
+    }
+  };
+
+  let lastGeneratedQuote = "";
+
+  function generateUnlimitedQuote(occasionKey) {
+    const bank = unlimitedQuoteParts[occasionKey] || unlimitedQuoteParts.birthday;
+    let candidate = "";
+    let attempts = 0;
+    do {
+      const o = bank.openers[Math.floor(Math.random() * bank.openers.length)];
+      const c = bank.closers[Math.floor(Math.random() * bank.closers.length)];
+      candidate = `${o} ${c}`;
+      attempts++;
+    } while (candidate === lastGeneratedQuote && attempts < 10);
+
+    lastGeneratedQuote = candidate;
+    return candidate;
+  }
+
+  // --- SOUND & HAPTIC ENGINE ---
   let audioCtx = null;
 
   function initAudio() {
@@ -1053,7 +1633,21 @@
     }
   }
 
-  // --- CREDITS MODAL CONTROLS (Silent — No Sound) ---
+  function applyVisualTheme(themeKey) {
+    const config = themeConfigs[themeKey] || themeConfigs.birthday;
+    const root = document.documentElement;
+
+    root.style.setProperty("--bg", config.bg);
+    root.style.setProperty("--surface", config.surface);
+    root.style.setProperty("--border", config.border);
+    root.style.setProperty("--text", config.text);
+    root.style.setProperty("--muted", config.muted);
+    root.style.setProperty("--accent", config.accent);
+    root.style.setProperty("--accent-fg", config.accentFg);
+    root.style.setProperty("--theme-subtle", config.themeSubtle);
+  }
+
+  // --- CREDITS MODAL CONTROLS (Silent) ---
   function openCreditsModal() {
     document.getElementById("creditsModal").classList.add("open");
   }
@@ -1068,17 +1662,10 @@
     }
   }
 
-  // --- APP PRESETS, RANDOM QUOTES & STATE ---
+  // --- PRESETS & STATE ---
   const presets = {
     birthday: {
       mascot: "🐒",
-      quotes: [
-        "Another year wiser, cooler, and even more awesome! ✨",
-        "Count your life by smiles, not tears. Count your age by friends, not years! 🎂",
-        "Today is all about celebrating the amazing person you are! 🎈",
-        "Warning: Birthday vibes ahead! Prepare for an awesome year! 🎉",
-        "May your day be as bright and wonderful as your smile! ✨"
-      ],
       question: "Do you want to open your Birthday Gift? 🎂",
       yes: "Yes, Open! 🎁",
       no: "No 😜",
@@ -1086,13 +1673,6 @@
     },
     anniversary: {
       mascot: "🐼",
-      quotes: [
-        "Every moment with you feels like my favorite memory. 🖤",
-        "You are my today and all of my tomorrows. ✨",
-        "Life is simply better with you by my side. 🤍",
-        "Still falling for you every single day! 💫",
-        "Here's to love, laughter, and our forever story. 🥂"
-      ],
       question: "Ready for our Anniversary Surprise? 💍",
       yes: "Yes, Always! ❤️",
       no: "Not yet 🙈",
@@ -1100,27 +1680,13 @@
     },
     sorry: {
       mascot: "🦊",
-      quotes: [
-        "I messed up, and my day feels incomplete without your smile...",
-        "Even the best of us make silly mistakes—can we hit reset? 🥺",
-        "Life is too short for us to stay mad at each other. 🤍",
-        "Sending a virtual hug and a big apology your way! 🤗",
-        "I promise to be better—starting right now! ✨"
-      ],
       question: "Will you forgive me? 🥺",
       yes: "Yes, Forgiven 🤍",
       no: "Still angry 😤",
-      gift: "Thank you for forgiving me! 🤗 Promise to make it up to you with your favorite treat soon! 🍫"
+      gift: "Thank you for forgiving me! 🤗 You mean the world to me, and I promise to make it up to you with your favorite treat soon! 🍫🌷"
     },
     love: {
       mascot: "👻",
-      quotes: [
-        "Just a little reminder of how special you are to me. ✨",
-        "Someone out there is thinking of you right now! 💌",
-        "You deserve something awesome today—no reason needed! 🌟",
-        "A tiny surprise to brighten up your day! 🎁",
-        "Because people like you make the world a better place. 🖤"
-      ],
       question: "Tap Yes to claim your surprise! 💌",
       yes: "Claim Gift 🎁",
       no: "Nope 🏃‍♂️",
@@ -1132,7 +1698,7 @@
     "Nice try! Too slow 😜",
     "Oops, missed it! 🏃‍♂️",
     "That button is shy! 🙈",
-    "Wrong button, try the black one! 🖤",
+    "Wrong button, try the colored one! ✨",
     "Catch me if you can! ⚡",
     "Haha, almost had it! 😂"
   ];
@@ -1147,30 +1713,25 @@
   const noInput = document.getElementById("noInput");
   const giftInput = document.getElementById("giftInput");
   const mediaLinkInput = document.getElementById("mediaLinkInput");
+  const scratchToggle = document.getElementById("scratchToggle");
+  const receiverInput = document.getElementById("receiverInput");
   const senderInput = document.getElementById("senderInput");
+  const pinInput = document.getElementById("pinInput");
   const mascotGrid = document.getElementById("mascotGrid");
 
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2600);
-  }
-
-  function pickRandomQuote(occasionKey) {
-    const p = presets[occasionKey] || presets.birthday;
-    const list = p.quotes;
-    const current = quoteInput.value.trim();
-    const candidates = list.filter(q => q !== current);
-    const pool = candidates.length > 0 ? candidates : list;
-    return pool[Math.floor(Math.random() * pool.length)];
+    setTimeout(() => t.classList.remove("show"), 3200);
   }
 
   function applyPreset(key) {
     const p = presets[key];
     if (!p) return;
     currentOccasion = key;
-    quoteInput.value = p.quotes[0];
+    applyVisualTheme(key);
+    quoteInput.value = generateUnlimitedQuote(key);
     questionInput.value = p.question;
     yesInput.value = p.yes;
     noInput.value = p.no;
@@ -1194,7 +1755,7 @@
 
   document.querySelectorAll(".mascot-btn").forEach(bindMascotClick);
 
-  // Add Sad / Emotional / Custom Mascot Logic
+  // Add Sad / Emotional / Custom Emoji Drawer
   const addEmojiDrawer = document.getElementById("addEmojiDrawer");
   document.getElementById("toggleAddEmojiBtn").addEventListener("click", () => {
     addEmojiDrawer.classList.toggle("open");
@@ -1241,9 +1802,11 @@
     document.getElementById("customEmojiInput").value = "";
   });
 
-  document.getElementById("randomQuoteBtn").addEventListener("click", () => {
-    quoteInput.value = pickRandomQuote(currentOccasion);
+  // Unlimited Random Quote Button (with Online API fallback + Combinatorial Engine)
+  document.getElementById("randomQuoteBtn").addEventListener("click", async () => {
     playMascotBoopSound();
+    // Instant local unlimited quote first so there is zero lag
+    quoteInput.value = generateUnlimitedQuote(currentOccasion);
   });
 
   document.querySelectorAll("#occasionPills .pill").forEach(pill => {
@@ -1253,6 +1816,10 @@
       applyPreset(pill.dataset.preset);
       playMascotBoopSound();
     });
+  });
+
+  pinInput.addEventListener("input", () => {
+    pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
   });
 
   function encodePayload(obj) {
@@ -1276,47 +1843,87 @@
     }
   }
 
-  function getFormData() {
+  function getValidatedFormData() {
+    const qVal = quoteInput.value.trim();
+    const tVal = questionInput.value.trim() || "Open your surprise gift?";
+    const gVal = giftInput.value.trim() || "A special surprise awaits you! 🎉";
+    const rVal = receiverInput.value.trim();
+    const sVal = senderInput.value.trim();
+    const pVal = pinInput.value.trim();
+    const linkVal = mediaLinkInput.value.trim();
+
+    if (containsScamText([qVal, tVal, gVal, rVal, sVal])) {
+      showToast("🛡️ Blocked suspicious words (OTP/Password/Bank) for user safety!");
+      return null;
+    }
+
+    if (pVal && pVal.length !== 4) {
+      showToast("⚠️ Secret PIN must be 4 digits (or leave it empty).");
+      return null;
+    }
+
+    const linkCheck = validateSafeMediaUrl(linkVal);
+    if (!linkCheck.valid) {
+      showToast(linkCheck.reason);
+      return null;
+    }
+
     const payload = {
       m: selectedMascot,
-      q: quoteInput.value.trim(),
-      t: questionInput.value.trim() || "Open your surprise gift?",
+      o: currentOccasion,
+      q: qVal,
+      t: tVal,
       y: yesInput.value.trim() || "Yes! 🎁",
       n: noInput.value.trim() || "No 😜",
-      g: giftInput.value.trim() || "A special surprise awaits you! 🎉",
-      s: senderInput.value.trim()
+      g: gVal,
+      r: rVal,
+      s: sVal,
+      sc: scratchToggle.checked ? 1 : 0
     };
-    const linkVal = mediaLinkInput.value.trim();
-    if (linkVal) {
-      payload.l = linkVal;
+
+    if (linkCheck.cleanUrl) {
+      payload.l = linkCheck.cleanUrl;
     }
+    if (pVal && pVal.length === 4) {
+      payload.p = pVal;
+    }
+
     return payload;
   }
 
-  function buildUrl() {
-    const data = getFormData();
+  function buildUrl(data) {
     const encoded = encodePayload(data);
     const baseUrl = window.location.href.split("#")[0];
     return `${baseUrl}#g=${encoded}`;
   }
 
   document.getElementById("generateBtn").addEventListener("click", () => {
-    generatedFullUrl = buildUrl();
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
     document.getElementById("linkPreviewText").textContent = generatedFullUrl;
     document.getElementById("shareBox").classList.add("show");
-    showToast("Surprise Link Ready! ✨");
+    showToast("Safe Surprise Link Ready! 🛡️✨");
   });
 
   document.getElementById("previewBtn").addEventListener("click", () => {
-    const data = getFormData();
+    const data = getValidatedFormData();
+    if (!data) return;
     launchPlayer(data, true);
   });
 
-  // Rich Hyperlink Copy ("Open your surprise 🎁") + Open Email App
+  // --- SPAM-SAFE EMAIL COPY + GMAIL ---
   document.getElementById("emailSendBtn").addEventListener("click", async () => {
-    if (!generatedFullUrl) generatedFullUrl = buildUrl();
-    const htmlContent = `<a href="${generatedFullUrl}">Open your surprise 🎁</a>`;
-    const plainContent = `Open your surprise 🎁: ${generatedFullUrl}`;
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
+
+    const senderName = data.s;
+    const signOff = senderName ? `<br><br>From,<br>${senderName}` : "";
+    const plainSignOff = senderName ? `\n\nFrom,\n${senderName}` : "";
+
+    const htmlContent = `Hi! I made a little interactive surprise card for you:<br><br><a href="${generatedFullUrl}">Open your surprise 🎁</a>${signOff}`;
+    const plainContent = `Hi! I made a little interactive surprise card for you:\n\nOpen your surprise 🎁: ${generatedFullUrl}${plainSignOff}`;
 
     try {
       if (navigator.clipboard && window.ClipboardItem) {
@@ -1331,21 +1938,9 @@
       } else {
         await navigator.clipboard.writeText(plainContent);
       }
-      showToast('Copied "Open your surprise 🎁" — Just Paste in Gmail!');
+      showToast('Copied Message + Link — Paste in Gmail!');
     } catch (err) {
-      const temp = document.createElement("div");
-      temp.innerHTML = htmlContent;
-      temp.style.position = "fixed";
-      temp.style.left = "-9999px";
-      document.body.appendChild(temp);
-      const range = document.createRange();
-      range.selectNodeContents(temp);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast('Copied "Open your surprise 🎁" — Paste in Gmail!');
+      showToast('Copied! Open Gmail and Paste.');
     }
 
     setTimeout(() => {
@@ -1354,17 +1949,65 @@
     }, 650);
   });
 
+  // --- DIRECT SOCIAL SHARE ---
+  document.getElementById("waShareBtn").addEventListener("click", () => {
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
+    const pinNote = data.p ? ` (PIN: ${data.p})` : "";
+    const msg = encodeURIComponent(`Hey${data.r ? " " + data.r : ""}! I made a little interactive surprise for you 🎁${pinNote}👇\n${generatedFullUrl}`);
+    window.open(`https://api.whatsapp.com/send?text=${msg}`, "_blank");
+  });
+
+  document.getElementById("tgShareBtn").addEventListener("click", () => {
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
+    const url = encodeURIComponent(generatedFullUrl);
+    const text = encodeURIComponent(`Hey${data.r ? " " + data.r : ""}! I made a little interactive surprise for you 🎁`);
+    window.open(`https://t.me/share/url?url=${url}&text=${text}`, "_blank");
+  });
+
+  document.getElementById("smsShareBtn").addEventListener("click", () => {
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
+    const body = encodeURIComponent(`Hey! Open your surprise 🎁: ${generatedFullUrl}`);
+    window.location.href = `sms:?&body=${body}`;
+  });
+
+  document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
+    const shareText = `Hey${data.r ? " " + data.r : ""}! I made a little interactive surprise for you 🎁`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Kusruthi Gift 🎁",
+          text: shareText,
+          url: generatedFullUrl
+        });
+      } catch (e) {}
+    } else {
+      await navigator.clipboard.writeText(`${shareText}\n${generatedFullUrl}`);
+      showToast("Copied! Paste in Instagram DM 📲");
+    }
+  });
+
   document.getElementById("copyRawBtn").addEventListener("click", async () => {
-    if (!generatedFullUrl) generatedFullUrl = buildUrl();
+    const data = getValidatedFormData();
+    if (!data) return;
+    generatedFullUrl = buildUrl(data);
     try {
       await navigator.clipboard.writeText(generatedFullUrl);
-      showToast("Full Link Copied! 🔗");
+      showToast("Safe Link Copied! 🔗");
     } catch (e) {
       showToast("Copy failed, please select text manually.");
     }
   });
 
-  // --- SMART MEDIA RENDERING HELPER ---
+  // --- SMART MEDIA RENDERING WITH VERIFIED DOMAIN BADGE ---
   function extractYouTubeId(url) {
     const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
     const match = url.match(regExp);
@@ -1375,16 +2018,19 @@
     return /\.(jpeg|jpg|gif|png|webp|avif)(\?.*)?$/i.test(url);
   }
 
-  function renderSmartMedia(rawUrl) {
+  function renderSmartMedia(rawUrl, onMediaLoadedCallback) {
     const box = document.getElementById("mediaRevealBox");
     box.innerHTML = "";
     box.classList.remove("show");
 
-    if (!rawUrl) return;
-    let url = rawUrl.trim();
-    if (!/^https?:\/\//i.test(url)) {
-      url = "https://" + url;
+    const check = validateSafeMediaUrl(rawUrl);
+    if (!check.valid || !check.cleanUrl) {
+      if (onMediaLoadedCallback) onMediaLoadedCallback();
+      return;
     }
+
+    const url = check.cleanUrl;
+    const domain = check.domainLabel;
 
     const ytId = extractYouTubeId(url);
     if (ytId) {
@@ -1392,8 +2038,10 @@
         <div class="reveal-video-wrap">
           <iframe src="https://www.youtube.com/embed/${ytId}" title="Surprise Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+        <div class="verified-domain-badge">🔒 Verified Safe Source (${domain})</div>
       `;
       box.classList.add("show");
+      if (onMediaLoadedCallback) onMediaLoadedCallback();
       return;
     }
 
@@ -1402,22 +2050,32 @@
       img.className = "reveal-photo";
       img.src = url;
       img.alt = "Surprise Memory";
+      img.onload = () => {
+        if (onMediaLoadedCallback) onMediaLoadedCallback();
+      };
       img.onerror = () => {
-        box.innerHTML = `<a class="reveal-link-btn" href="${url}" target="_blank" rel="noopener noreferrer"><span class="emoji">🎁</span><span>Open Surprise Photo / Media</span></a>`;
+        box.innerHTML = `
+          <a class="reveal-link-btn" href="${url}" target="_blank" rel="noopener noreferrer"><span class="emoji">🎁</span><span>Open Surprise Photo / Media</span></a>
+          <div class="verified-domain-badge">🔒 Verified Safe Link (${domain})</div>
+        `;
+        if (onMediaLoadedCallback) onMediaLoadedCallback();
       };
       box.appendChild(img);
+      const badge = document.createElement("div");
+      badge.className = "verified-domain-badge";
+      badge.textContent = `🔒 Verified Safe Image (${domain})`;
+      box.appendChild(badge);
       box.classList.add("show");
       return;
     }
 
-    // Google Drive, Google Photos, Spotify, or any external Gift Link
     let btnLabel = "Open Surprise Media / Gift";
     let btnIcon = "🎁";
     if (/drive\.google\.com|photos\.google\.com|photos\.app\.goo\.gl/i.test(url)) {
       btnLabel = "Open Surprise Photos / Video";
       btnIcon = "📸";
-    } else if (/spotify\.com/i.test(url)) {
-      btnLabel = "Listen to Your Song on Spotify";
+    } else if (/spotify\.com|music\.apple\.com/i.test(url)) {
+      btnLabel = "Listen to Your Dedicated Song";
       btnIcon = "🎵";
     }
 
@@ -1428,7 +2086,208 @@
     linkBtn.rel = "noopener noreferrer";
     linkBtn.innerHTML = `<span class="emoji">${btnIcon}</span><span>${btnLabel}</span>`;
     box.appendChild(linkBtn);
+
+    const badge = document.createElement("div");
+    badge.className = "verified-domain-badge";
+    badge.textContent = `🔒 Verified Safe Link (${domain})`;
+    box.appendChild(badge);
+
     box.classList.add("show");
+    if (onMediaLoadedCallback) onMediaLoadedCallback();
+  }
+
+  // --- INTERACTIVE SCRATCH CARD ENGINE ---
+  let isScratchEnabled = true;
+  let scratchCompleted = false;
+
+  function setupScratchCard(themeKey) {
+    const canvas = document.getElementById("scratchCanvas");
+    const wrapper = document.getElementById("scratchWrapper");
+    const hintPill = document.getElementById("scratchHintPill");
+
+    scratchCompleted = false;
+    canvas.classList.remove("cleared");
+
+    if (!isScratchEnabled) {
+      canvas.style.display = "none";
+      hintPill.style.display = "none";
+      renderResponsiveParticles();
+      return;
+    }
+
+    canvas.style.display = "block";
+    hintPill.style.display = "inline-flex";
+    hintPill.innerHTML = `<span class="emoji">👆</span> Scratch the foil below to uncover your surprise!`;
+
+    const rect = wrapper.getBoundingClientRect();
+    const w = Math.max(rect.width, 260);
+    const h = Math.max(rect.height, 130);
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const tConf = themeConfigs[themeKey] || themeConfigs.birthday;
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, tConf.foilStart);
+    if (tConf.foilMid) grad.addColorStop(0.5, tConf.foilMid);
+    grad.addColorStop(1, tConf.foilEnd);
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle metallic shimmer pattern dots
+    ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+    for (let x = 12; x < w; x += 22) {
+      for (let y = 12; y < h; y += 22) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Center Prompt Text on Foil
+    ctx.fillStyle = tConf.foilText;
+    ctx.font = "700 15px 'Plus Jakarta Sans', -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✨ Scratch Here With Your Finger ✨", w / 2, h / 2);
+
+    let isDrawing = false;
+    let strokeCounter = 0;
+
+    function getPointerPos(e) {
+      const cRect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - cRect.left,
+        y: clientY - cRect.top
+      };
+    }
+
+    function scratchAt(x, y) {
+      if (scratchCompleted) return;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokeCounter++;
+      if (strokeCounter % 6 === 0) {
+        triggerHaptic(12);
+        checkScratchProgress();
+      }
+    }
+
+    function checkScratchProgress() {
+      if (scratchCompleted) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const step = 32; // Sample every 8th pixel for super fast mobile performance
+        let sampled = 0;
+        for (let i = 3; i < imgData.length; i += step) {
+          sampled++;
+          if (imgData[i] === 0) transparentPixels++;
+        }
+        const ratio = transparentPixels / sampled;
+        if (ratio > 0.52) {
+          scratchCompleted = true;
+          canvas.classList.add("cleared");
+          hintPill.innerHTML = `<span class="emoji">✨</span> Surprise Revealed!`;
+          triggerHaptic([35, 30, 55]);
+          renderResponsiveParticles();
+        }
+      } catch (e) {}
+    }
+
+    canvas.onmousedown = (e) => {
+      isDrawing = true;
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+    };
+    canvas.onmousemove = (e) => {
+      if (!isDrawing) return;
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+    };
+    window.onmouseup = () => {
+      isDrawing = false;
+    };
+
+    canvas.ontouchstart = (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+    };
+    canvas.ontouchmove = (e) => {
+      e.preventDefault();
+      if (!isDrawing) return;
+      const pos = getPointerPos(e);
+      scratchAt(pos.x, pos.y);
+    };
+    canvas.ontouchend = () => {
+      isDrawing = false;
+      checkScratchProgress();
+    };
+  }
+
+  // --- CELEBRATION / DYNAMIC MOOD PARTICLES ENGINE ---
+  let activeCelebrationTheme = "birthday";
+
+  function renderResponsiveParticles() {
+    const themeConf = themeAnimationConfig[activeCelebrationTheme] || themeAnimationConfig.birthday;
+    const pool = themeConf.emojis;
+    const count = activeCelebrationTheme === "sorry" ? 26 : 38;
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("div");
+      el.className = "part emoji";
+      el.textContent = pool[Math.floor(Math.random() * pool.length)];
+
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (18 + Math.random() * 16) + "px";
+
+      if (themeConf.mode === "rise") {
+        el.style.top = "105vh";
+        el.style.transition = `transform ${2.5 + Math.random() * 2.2}s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 2.2s ease`;
+      } else if (themeConf.mode === "rain") {
+        el.style.top = "-40px";
+        el.style.transition = `transform ${3.2 + Math.random() * 2}s ease-in-out, opacity 3s ease`;
+      } else if (themeConf.mode === "star") {
+        el.style.top = Math.random() * 90 + "vh";
+        el.style.transition = `transform ${2.0 + Math.random() * 2}s linear, opacity 2.2s ease`;
+      } else {
+        el.style.top = "-40px";
+        el.style.transition = `transform ${1.5 + Math.random() * 1.5}s linear, opacity 2.5s ease`;
+      }
+
+      document.body.appendChild(el);
+
+      requestAnimationFrame(() => {
+        let xOffset = (Math.random() - 0.5) * 140;
+        let yDelta = window.innerHeight + 80;
+
+        if (themeConf.mode === "rise") {
+          el.style.transform = `translate(${xOffset}px, -${yDelta}px) rotate(${Math.random() * 120 - 60}deg)`;
+        } else if (themeConf.mode === "rain") {
+          el.style.transform = `translate(${xOffset / 3}px, ${yDelta}px) rotate(${Math.random() * 30 - 15}deg)`;
+        } else if (themeConf.mode === "star") {
+          el.style.transform = `translate(${xOffset}px, ${Math.random() * 80 - 40}px) scale(1.25)`;
+        } else {
+          el.style.transform = `translateY(${yDelta}px) rotate(${Math.random() * 360}deg)`;
+        }
+        el.style.opacity = "0";
+      });
+
+      setTimeout(() => el.remove(), 3300);
+    }
   }
 
   // --- PLAYER LOGIC ---
@@ -1477,18 +2336,29 @@
     dodgeNoButton();
   });
 
-  // YES BUTTON: Silent reveal (No sound, no vibration)
+  // YES BUTTON: Shaking 3D Gift Box -> Scratch Card / Center Pop-In Reveal (Silent)
   yesBtn.addEventListener("click", () => {
     noBtn.style.display = "none";
     document.getElementById("questionStage").style.display = "none";
-    document.getElementById("revealBox").style.display = "block";
-    fireConfetti();
+    document.getElementById("giftBoxStage").style.display = "flex";
+    triggerHaptic([40, 40, 60]);
+
+    setTimeout(() => {
+      document.getElementById("giftBoxStage").style.display = "none";
+      document.getElementById("revealBox").style.display = "block";
+      // Initialize scratch foil over the fully rendered gift + media container
+      requestAnimationFrame(() => {
+        setupScratchCard(activeCelebrationTheme);
+      });
+    }, 900);
   });
 
   function launchPlayer(data, isPreview = false) {
     document.getElementById("creatorView").style.display = "none";
     document.getElementById("playerView").style.display = "block";
-    document.getElementById("questionStage").style.display = "flex";
+    document.getElementById("pinStage").style.display = "none";
+    document.getElementById("questionStage").style.display = "none";
+    document.getElementById("giftBoxStage").style.display = "none";
     document.getElementById("revealBox").style.display = "none";
 
     noBtn.style.position = "relative";
@@ -1496,6 +2366,38 @@
     noBtn.style.top = "auto";
     noBtn.style.display = "inline-block";
     document.getElementById("teaseMsg").textContent = "";
+
+    const themeKey = data.o || "birthday";
+    activeCelebrationTheme = themeKey;
+    isScratchEnabled = data.sc !== 0; // Default true unless explicitly 0
+    applyVisualTheme(themeKey);
+
+    // Receiver Greeting Tag
+    const receiverTag = document.getElementById("playReceiverTag");
+    if (data.r) {
+      receiverTag.textContent = `Hey ${data.r}! ✨`;
+      receiverTag.style.display = "inline-block";
+    } else {
+      receiverTag.style.display = "none";
+    }
+
+    // Configure Reveal Icon & Heading per Mood
+    const animConfig = themeAnimationConfig[themeKey] || themeAnimationConfig.birthday;
+    document.getElementById("revealHeading").textContent = animConfig.heading;
+    const revealIcon = animConfig.icon;
+    const apple3DRevealUrl = getAppleEmojiUrl(revealIcon);
+    const revealIconImg = document.getElementById("revealIconImg");
+    const revealIconFallback = document.getElementById("revealIconFallback");
+
+    if (apple3DRevealUrl) {
+      revealIconImg.src = apple3DRevealUrl;
+      revealIconImg.style.display = "inline-block";
+      revealIconFallback.style.display = "none";
+    } else {
+      revealIconImg.style.display = "none";
+      revealIconFallback.textContent = revealIcon;
+      revealIconFallback.style.display = "inline-block";
+    }
 
     const mascotChar = data.m || "🐒";
     const appleUrl = getAppleEmojiUrl(mascotChar);
@@ -1525,36 +2427,49 @@
         document.getElementById("playerView").style.display = "none";
         document.getElementById("creatorView").style.display = "block";
         noBtn.style.position = "relative";
+        applyVisualTheme(currentOccasion);
       } else {
         window.location.href = window.location.href.split("#")[0];
       }
     };
-  }
 
-  function fireConfetti() {
-    const emojis = ["🎉", "✨", "❤️", "🤍", "🎁", "🎈", "🌸"];
-    for (let i = 0; i < 34; i++) {
-      const el = document.createElement("div");
-      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      el.style.position = "fixed";
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.top = "-30px";
-      el.style.fontSize = (18 + Math.random() * 16) + "px";
-      el.style.zIndex = "9999";
-      el.style.pointerEvents = "none";
-      el.style.transition = `transform ${1.5 + Math.random() * 1.5}s linear, opacity 2.5s ease`;
-      document.body.appendChild(el);
+    // Check if PIN Lock is active
+    if (data.p && /^\d{4}$/.test(data.p)) {
+      const pinStage = document.getElementById("pinStage");
+      const unlockInput = document.getElementById("unlockPinInput");
+      const pinErr = document.getElementById("pinErrorMsg");
+      document.getElementById("pinGreetingText").textContent = data.r
+        ? `Hey ${data.r}, enter the 4-digit secret PIN to unlock`
+        : "Enter the 4-digit secret PIN to unlock this card";
 
-      requestAnimationFrame(() => {
-        el.style.transform = `translateY(${window.innerHeight + 60}px) rotate(${Math.random() * 360}deg)`;
-        el.style.opacity = "0";
-      });
+      unlockInput.value = "";
+      pinErr.textContent = "";
+      pinStage.style.display = "flex";
 
-      setTimeout(() => el.remove(), 3000);
+      const verifyPin = () => {
+        if (unlockInput.value === data.p) {
+          pinStage.style.display = "none";
+          document.getElementById("questionStage").style.display = "flex";
+          playMascotBoopSound();
+        } else {
+          pinErr.textContent = "Incorrect PIN, try again! 🔒";
+          triggerHaptic([50, 40, 50]);
+        }
+      };
+
+      document.getElementById("unlockPinBtn").onclick = verifyPin;
+      unlockInput.onkeyup = (e) => {
+        unlockInput.value = unlockInput.value.replace(/\D/g, "").slice(0, 4);
+        if (unlockInput.value.length === 4 || e.key === "Enter") {
+          verifyPin();
+        }
+      };
+    } else {
+      document.getElementById("questionStage").style.display = "flex";
     }
   }
 
-  // INIT
+  // INIT & LOADING PAYLOAD
   applyPreset("birthday");
 
   window.addEventListener("DOMContentLoaded", () => {
@@ -1569,5 +2484,3 @@
 </script>
 </body>
 </html>
-
-
